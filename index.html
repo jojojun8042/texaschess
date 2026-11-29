@@ -785,15 +785,36 @@ function startAI(c,l){sfLoad().catch(()=>{});stopNet();mode='ai';aiLv=l||aiLv;me
 function easyMove(B,L,st){TL=Date.now()+LV.e.ms;if(Math.random()<LV.e.bl)return L[Math.random()*L.length|0];const sc=L.map(m=>{const ns=searchStateAfter(G.bd,m,st),nb=mk(G.bd,m[0],m[1]);return[m,-negamax(nb,oth(B),ns,1,-Infinity,Infinity,1)+(Math.random()-.5)*2*LV.e.noise]});sc.sort((a,b)=>b[1]-a[1]);return sc[0][0]}
 function diffM(c){openM(`<h3 style="margin:0 0 10px;color:var(--gr)">AI 난이도 선택</h3><div class="fm"><button data-a="lv" data-c="${c}" data-l="e"><b>쉬움</b><br><span class="mu">스톡피시 레이팅 약 700</span></button><button data-a="lv" data-c="${c}" data-l="n"><b>보통</b><br><span class="mu">스톡피시 레이팅 약 1400</span></button><button data-a="lv" data-c="${c}" data-l="h"><b>어려움</b><br><span class="mu">스톡피시 레이팅 약 1800</span></button><button class="dg" data-a="cm">취소</button></div>`)}
 // ================= 온라인 공통 =================
-/* 서로 다른 네트워크(특히 모바일 데이터) 사이 연결에는 TURN 서버가 꼭 필요합니다.
-   방법 1) TURN_URL: Metered(https://www.metered.ca/stun-turn) 무료 가입 후 받은 자격증명 API 주소
-          예: 'https://내앱이름.metered.live/api/v1/turn/credentials?apiKey=발급받은키'
-   방법 2) TURN_SERVERS: [{urls:'turn:서버주소:3478',username:'아이디',credential:'비밀번호'}] 처럼 직접 입력 */
-const TURN_URL='',TURN_SERVERS=[];let iceP=null;
-function loadIce(){if(iceP)return iceP;iceP=(async()=>{if(TURN_SERVERS.length)ICE.push(...TURN_SERVERS);if(TURN_URL){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),6000);const r=await fetch(TURN_URL,{signal:ctl.signal});clearTimeout(tm);const a=await r.json();if(Array.isArray(a))ICE.push(...a.filter(x=>x&&x.urls))}catch(e){iceP=null}}})();return iceP}
-const hasTurn=()=>ICE.some(x=>[].concat(x.urls).some(u=>/^turns?:/.test(u)));
-function iceWatch(c){try{c.on('iceStateChanged',st=>{if(st==='failed'&&!(G&&mode==='on')){toast(hasTurn()?'상대와 네트워크 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.':'두 기기의 네트워크가 달라 직접 연결이 막혔습니다. TURN 서버 설정이 필요합니다.')}})}catch(e){}}
-let peerP=null;function loadPeer(){loadIce();if(window.Peer)return loadIce();if(peerP)return peerP;const t=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.async=true;s.onload=()=>window.Peer?ok():no(new Error('PeerJS가 로드되지 않았습니다.'));s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});peerP=t('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js').catch(()=>t('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js')).then(()=>loadIce()).catch(()=>{peerP=null;throw new Error('온라인 연결 모듈을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')});return peerP}
+/* ===== Firebase Realtime Database 중계 연결 =====
+   두 기기가 직접 연결하지 않고 Firebase 서버를 거쳐 메시지를 주고받기 때문에,
+   서로 다른 와이파이·모바일 데이터에서도 연결됩니다. */
+const FB_CONFIG={apiKey:"AIzaSyAFRT_UkJR9tHzmuY2cvQCFxK3KBSjCsr0",authDomain:"texaschess-10ecd.firebaseapp.com",databaseURL:"https://texaschess-10ecd-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"texaschess-10ecd",storageBucket:"texaschess-10ecd.firebasestorage.app",messagingSenderId:"556308207582",appId:"1:556308207582:web:cadc7487654d82aaec2f4f",measurementId:"G-SWC2KQ6034"};
+const FB_VER='10.12.2',FB_STALE=60000;let fbDb=null,fbOff=0;const fbNow=()=>Date.now()+fbOff;
+class Emi{constructor(){this._h={}}on(e,f){(this._h[e]=this._h[e]||[]).push(f);return this}off(e,f){if(this._h[e])this._h[e]=this._h[e].filter(x=>x!==f);return this}emit(e,...a){(this._h[e]||[]).slice().forEach(f=>{try{f(...a)}catch(x){console.error(x)}})}}
+class FbConn extends Emi{
+ constructor(peer,cid,remote,mine){super();this.peer=peer;this.cid=cid;this.remote=remote;this.mine=mine;this.other=mine==='a'?'b':'a';this.open=false;this._closed=false;this.ref=fbDb.ref('conns/'+cid)}
+ _start(){if(this._in||this._closed)return;this._in=this.ref.child('to_'+this.mine);this._cb=s=>{if(this._closed)return;let m=null;try{m=JSON.parse(s.val())}catch(e){}s.ref.remove().catch(()=>{});if(m!=null)this.emit('data',m)};this._in.on('child_added',this._cb);
+  this._cr=this.ref.child('closed');this._ccb=s=>{if(s.val()&&!this._closed)this._shut()};this._cr.on('value',this._ccb);try{this._od=this._cr.onDisconnect();this._od.set(true)}catch(e){}}
+ send(m){if(!this.open||this._closed)throw new Error('연결이 닫혀 있습니다.');this.ref.child('to_'+this.other).push(JSON.stringify(m)).catch(()=>{})}
+ close(){if(this._closed)return;const r=this.ref;r.child('closed').set(true).catch(()=>{});this._shut();setTimeout(()=>r.remove().catch(()=>{}),8000)}
+ _shut(){if(this._closed)return;this._closed=true;this.open=false;try{this._in&&this._in.off('child_added',this._cb);this._cr&&this._cr.off('value',this._ccb);this._od&&this._od.cancel()}catch(e){}this.peer._conns.delete(this);this.emit('close')}
+}
+class FbPeer extends Emi{
+ constructor(id){super();this.id=typeof id==='string'&&id?id:'p'+rndHex(8);this.destroyed=false;this.disconnected=false;this.open=false;this._conns=new Set();setTimeout(()=>this._init(),0)}
+ async _init(){const pr=fbDb.ref('peers/'+this.id);try{const r=await pr.transaction(cur=>{if(cur&&cur.t&&fbNow()-cur.t<FB_STALE)return;return{t:fbNow()}});if(!r.committed){this.emit('error',{type:'unavailable-id',message:'이미 사용 중인 ID입니다.'});return}}catch(e){this.emit('error',{type:'server-error',message:'Firebase 연결 오류: '+(e&&e.message||e)});return}
+  this._pr=pr;if(this.destroyed){pr.remove().catch(()=>{});return}try{pr.onDisconnect().remove()}catch(e){}this._hb=setInterval(()=>{if(!this.destroyed)pr.child('t').set(fbNow()).catch(()=>{})},20000);
+  const t0=fbNow();this._ib=fbDb.ref('inbox/'+this.id);this._ibcb=s=>{const v=s.val()||{};s.ref.remove().catch(()=>{});if(this.destroyed||!v.from||!v.ts||v.ts<t0-15000)return;const c=new FbConn(this,s.key,String(v.from),'b');this._conns.add(c);c.open=true;this.emit('connection',c);c._start();setTimeout(()=>{if(c.open)c.emit('open')},0)};this._ib.on('child_added',this._ibcb);
+  this._ic=fbDb.ref('.info/connected');this._iccb=s=>{const on=!!s.val();if(!on&&this.open&&!this.disconnected){this.disconnected=true;this.emit('disconnected')}else if(on)this.disconnected=false};this._ic.on('value',this._iccb);
+  this.open=true;this.emit('open',this.id)}
+ connect(remote){remote=String(remote);const cid=fbDb.ref('conns').push().key,c=new FbConn(this,cid,remote,'a');this._conns.add(c);
+  fbDb.ref('peers/'+remote).once('value').then(s=>{if(this.destroyed||c._closed)return;const v=s.val();if(!v||!v.t||fbNow()-v.t>FB_STALE){this._conns.delete(c);c._closed=true;this.emit('error',{type:'peer-unavailable',message:'상대를 찾을 수 없습니다: '+remote});c.emit('error',{type:'peer-unavailable'});return}
+   c._start();return fbDb.ref('inbox/'+remote+'/'+cid).set({from:this.id,ts:fbNow()}).then(()=>{if(c._closed)return;c.open=true;c.emit('open')})}).catch(e=>{if(!c._closed)c.emit('error',{type:'network',message:String(e&&e.message||e)})});return c}
+ reconnect(){try{fbDb.goOnline()}catch(e){}this.disconnected=false}
+ destroy(){if(this.destroyed)return;this.destroyed=true;this.open=false;clearInterval(this._hb);try{this._ib&&this._ib.off('child_added',this._ibcb);this._ic&&this._ic.off('value',this._iccb)}catch(e){}[...this._conns].forEach(c=>c.close());if(this._pr){try{this._pr.onDisconnect().cancel()}catch(e){}this._pr.remove().catch(()=>{})}}
+}
+const hasTurn=()=>true;function iceWatch(){}
+let peerP=null;function loadPeer(){if(fbDb&&window.Peer===FbPeer)return Promise.resolve();if(peerP)return peerP;const t=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.async=true;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});
+ peerP=t('https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-app-compat.js').then(()=>t('https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-database-compat.js')).then(()=>{if(!window.firebase||!firebase.database)throw new Error('sdk');const app=firebase.apps.length?firebase.app():firebase.initializeApp(FB_CONFIG);fbDb=app.database();fbDb.ref('.info/serverTimeOffset').on('value',s=>{fbOff=+s.val()||0});window.Peer=FbPeer}).catch(()=>{peerP=null;throw new Error('온라인 연결 모듈을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')});return peerP}
 const mkPeer=id=>id?new Peer(id,{debug:0,config:{iceServers:ICE}}):new Peer({debug:0,config:{iceServers:ICE}});
 function gview(){const g=JSON.parse(JSON.stringify(G));g.deck=[];const gs=oth(G.hs);g.h[G.hs]=g.h[G.hs].map(()=>-1);const P=g.pend;if(P){if(P.kc&&gs!=P.e)P.kc=P.kc.map(()=>-1);const hk=G.hs==P.a?'pa':'pd';P[hk]=P[hk].map(()=>-1);if(P.ph=='pa'||P.ph=='pd'||P.ph=='pk'){const bp=(gs==P.a?G.bd[P.s]:G.bd[P.d]).toLowerCase()=='r';P.cm=P.cm.map((x,i)=>bp&&i==0?x:-1)}}return g}
 function bc(){if(!conn||!conn.open||!isHost||!G)return;settle();if(G.pend&&G.clk&&G.pend.dl!=null){const n=Date.now();G.pend.dl=Math.max(0,G.pend.dl-(n-G.pend.pcr));G.pend.pcr=n}try{conn.send({t:'st',v:++netVer,s:gview()})}catch(e){}}
@@ -838,7 +859,7 @@ peer.on('connection',c=>{c.on('data',m=>hostData(c,m));c.on('error',()=>{})});pe
 peer.on('error',e=>{if(e.type==='unavailable-id'&&!started){hostFriend()}else if(!started&&!G){stopNet();closeM();toast('연결 오류: '+(e.message||e.type))}})}
 async function joinFriend(code){code=(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(code))return toast('방 코드는 영문 대문자와 숫자 4~8자입니다.');try{await loadPeer()}catch(e){return toast(e.message)}
 stopNet();kind='friend';RC=code;hostId='choss-'+code;myTok=rndHex(8);isHost=false;mode='';openM('<div class="spin"></div><div style="text-align:center">방에 연결하는 중입니다...</div><div style="margin-top:12px"><button class="dg" data-a="cx">취소</button></div>');
-const tmo=setTimeout(()=>{if(!G){stopNet();closeM();toast(hasTurn()?'방에 연결했지만 게임 상태를 받지 못했습니다. 방 코드와 방장의 접속 상태를 확인해 주세요.':'방장과 직접 연결하지 못했습니다. 서로 다른 네트워크(모바일 데이터 등)에서는 TURN 서버 설정이 필요합니다.')}},15000);
+const tmo=setTimeout(()=>{if(!G){stopNet();closeM();toast('방에 연결했지만 게임 상태를 받지 못했습니다. 방 코드와 방장의 접속 상태를 확인해 주세요.')}},15000);
 peer=mkPeer();peer.on('disconnected',()=>{try{peer.reconnect()}catch(x){}});
 peer.on('error',e=>{if(G)return;clearTimeout(tmo);stopNet();closeM();toast(e.type==='peer-unavailable'?'방을 찾을 수 없습니다. 코드를 확인해 주세요.':'연결 오류: '+(e.message||e.type))});
 peer.on('open',()=>{const c=peer.connect(hostId,{reliable:true,serialization:'json'});conn=c;iceWatch(c);c.on('open',()=>{clearTimeout(tmo);started=true;mode='on';wireG(c);c.send({t:'hello',tok:myTok,prof:myPI()});startLoops()})})}
