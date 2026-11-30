@@ -758,6 +758,78 @@ button.sm svg{width:16px;height:16px}
 @media(prefers-reduced-motion:reduce){.mnu-p,.mnu-bg,#achpop{transition:none}.drc.in{animation:none}}
 
 .cfm p,.fbk>p,.ivm p,.pge,.pgn{word-break:keep-all}
+/* ===== v15.1: 개인/공개 프로필 · 업적 · 튜토리얼 ===== */
+:root{--dia:#38bdf8}
+.bdg.t4{--tc:var(--dia)}
+.bdg.t4 .bdi{background:radial-gradient(circle at 30% 25%,#e0f7ff,#38bdf8 55%,#6366f1 100%)}
+.bq{font-size:22px;font-weight:900;color:#fff}
+.hdt{font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;margin-left:5px;vertical-align:1px;background:color-mix(in srgb,#8b5cf6 18%,transparent);color:#8b5cf6}
+.bdg.hd.lk .bdi{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--mu) 30%,var(--surface-2)) 0 6px,color-mix(in srgb,var(--mu) 18%,var(--surface-2)) 6px 12px)}
+#achpop.hid{border-color:#8b5cf6;box-shadow:0 16px 40px rgba(139,92,246,.35)}
+#achpop.hid .apt span{color:#8b5cf6}
+/* 개인 페이지 / 공개 프로필 공통 */
+.acg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"info edit" "rec ach";gap:12px;margin-bottom:12px;align-items:stretch}
+.acg>.card{margin:0!important;min-width:0}
+.a-info{grid-area:info;display:flex;flex-direction:column}
+.a-edit{grid-area:edit;display:flex;flex-direction:column}
+.a-rec{grid-area:rec}
+.a-ach{grid-area:ach;display:flex;flex-direction:column}
+.a-nick{font-size:22px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-memo{margin-top:4px;word-break:break-word}
+.aib{margin-top:auto!important;padding-top:12px}
+.aib>button{flex:1 1 140px}
+.a-edit .fm{flex:1;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.a-edit .fm textarea{flex:1;min-height:64px!important;height:auto!important;resize:none}
+.a-edit .fm>button{margin-top:auto}
+.fm.ro label{margin-top:2px}
+.rof{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);word-break:break-word;min-height:44px}
+.rom{flex:1;min-height:64px}
+.bdgs.two{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:10px}
+.a-none{margin:4px 0 12px}
+.awide{width:100%;min-height:38px!important;padding:6px 12px!important;margin-top:auto;font-size:14px}
+.awide svg{width:17px;height:17px}
+#acct button svg{width:17px;height:17px!important}
+#acct .bdi svg{width:23px;height:23px!important}
+#acct .bdl svg{width:11px;height:11px!important}
+#acct .bdi img{height:32px}
+#pg .acg .av.big{width:68px;height:68px}
+#pg .tsc{overflow-x:auto}
+#pg .gtb{min-width:420px}
+.upx{margin:8px 0 0;text-align:center}
+@media(max-width:760px){.acg{grid-template-columns:minmax(0,1fr);grid-template-areas:"info" "rec" "ach" "edit"}}
+/* 사진 변경 */
+.pcm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pcm button{display:flex!important;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:14px;min-height:0;text-align:center}
+.pcm .av.big{width:64px;height:64px}
+.pcm b{font-size:14px}.pcm .mu{font-size:12px;line-height:1.35}
+/* 첫 화면 바로가기 3:3 */
+.qk{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(38px,1fr));gap:clamp(8px,calc(var(--vh1,100vh)*.012),12px);flex:1 1 0;min-height:132px;max-height:250px;align-content:stretch}
+.qk button{width:100%;height:100%;min-height:0;border-radius:14px;justify-content:flex-start;padding:6px 16px;font-size:15px;gap:10px}
+.qk button svg{width:21px;height:21px;flex:none}
+.qk button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.qk{flex:none;grid-template-rows:repeat(3,52px);max-height:none}.qk button{justify-content:center}}
+/* 튜토리얼 코치 */
+.coach{border:1.5px solid color-mix(in srgb,var(--gr) 55%,var(--line))!important;background:linear-gradient(160deg,color-mix(in srgb,var(--gr) 10%,var(--pn)),var(--pn))!important;box-shadow:0 10px 28px color-mix(in srgb,var(--gr) 18%,transparent)!important;animation:drIn .35s ease}
+#sd .coach{margin:0 0 10px!important;text-align:left}
+.cch{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ctg{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--gr)}
+.ctg svg{width:15px;height:15px}
+.cx2{margin-left:auto;min-height:28px!important;padding:3px 10px!important;font-size:12px;border-radius:8px;box-shadow:none}
+.cpb{height:5px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-bottom:8px}
+.cpb i{display:block;height:100%;background:var(--gr);transition:width .3s ease}
+.cht{display:block;font-size:15.5px;margin-bottom:2px}
+.coach p{margin:2px 0 0;font-size:13.5px;line-height:1.65;color:var(--mu);word-break:keep-all}
+.coach p b{color:var(--tx)}
+.cbr{margin-top:10px}.cbr>button{flex:1 1 auto}
+.cbr svg{width:17px;height:17px}
+body.fit #side .coach .mu{display:inline!important}
+@keyframes tuP{0%,100%{box-shadow:inset 0 0 0 4px #f4ca63,0 0 0 0 rgba(244,202,99,.6)}50%{box-shadow:inset 0 0 0 4px #f4ca63,0 0 0 6px rgba(244,202,99,0)}}
+@keyframes tuB{0%,100%{box-shadow:0 0 0 3px #f4ca63}50%{box-shadow:0 0 0 7px rgba(244,202,99,.25)}}
+#bd .sq.tuhl{animation:tuP 1.2s ease-in-out infinite;z-index:2}
+.c.tuhl{animation:tuB 1.2s ease-in-out infinite;border-radius:6px}
+button.tuhl{animation:tuB 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#bd .sq.tuhl{animation:none;box-shadow:inset 0 0 0 4px #f4ca63}.c.tuhl,button.tuhl{animation:none;box-shadow:0 0 0 3px #f4ca63}}
+.a-edit .fm input{flex:none!important}
 </style></head><body class="fit">
 <header><span class="logo" data-a="home"><img id="lg" src="data:image/png;base64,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" alt="">Texas Chess</span><span class="mu hm">체스 × 포커</span><span id="hauth" style="margin-left:auto;display:flex;gap:6px;align-items:center"></span><button class="mnb" data-a="menu" title="메뉴" aria-label="메뉴"><span class="lgt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg>메뉴</span><span class="sht"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg></span></button><button data-a="rules"><span class="lgt">규칙·족보</span><span class="sht">규칙</span></button><button data-a="set" title="설정" aria-label="설정"><span class="lgt">설정</span><span class="sht"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.4" fill="currentColor"/><circle cx="8" cy="17" r="2.4" fill="currentColor"/></svg></span></button><img id="hav" class="av" data-a="prof" alt="프로필" title="프로필"></header>
 <main><div id="home"><div class="hl"><div class="hero"><h1><span class="h1w">TEXAS</span> <span class="h1w">CHESS</span></h1><p class="sub">체스로 길을 열고, 포커로 승부를 가리세요!</p></div><div class="hcards"><div class="card"><b>AI 대결</b><div class="mu">컴퓨터와 연습해 보세요. 시간 제한과 레이팅 변동이 없습니다.</div><div class="row"><button class="g" style="flex:1" data-a="ai" data-c="w">백으로 시작</button><button class="g" style="flex:1" data-a="ai" data-c="b">흑으로 시작</button><button style="flex:1" data-a="ai" data-c="r">랜덤</button></div></div><div class="card"><b>온라인 게임</b><div class="mu">접속 중인 유저와 자동 매칭하거나, 방 코드로 친구와 대결할 수 있습니다. 시간 제한이 적용됩니다. (로그인 필요)</div><div class="row"><button class="g" style="flex:1" data-a="mm">무작위 게임</button><button class="g" style="flex:1" data-a="fr">친선 게임</button></div></div></div><nav class="qk" aria-label="바로가기"><button data-a="go" data-v="rank"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>순위표</span></button><button data-a="go" data-v="tut"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>튜토리얼</span></button><button data-a="go" data-v="watch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>관전</span></button><button data-a="go" data-v="friends"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>친구</span></button><button data-a="go" data-v="ach"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.8 5 2h5l2 4 2-4h5l-3.5 7.8"/></svg><span>업적</span></button><button data-a="menu" data-v="menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg><span>전체 메뉴</span></button></nav></div><div class="hr"><div class="card gd"><div class="gdv" id="gdv"><div class="gdt" id="gdt"><div class="gds"><div class="gdi" data-i="0"></div><div class="gdx"><b>1. 체스로 시작해요</b><p>평소처럼 체스를 둡니다. 그러다 상대 기물을 잡는 수를 두면 바로 기물을 가져가지 않고, 쇼다운으로 결과를 가립니다.</p></div></div><div class="gds"><div class="gdi" data-i="1"></div><div class="gdx"><b>2. 쇼다운 진행 방식</b><p>앤티를 내고 각자 손패 2장을 고른 뒤, 커뮤니티 카드 4장과 합쳐 6장의 족보로 겨룹니다. 공격자는 칩을 올릴 수 있고, 방어자는 콜 또는 폴드를 선택합니다.</p></div></div><div class="gds"><div class="gdi" data-i="2"></div><div class="gdx"><b>3. 기물별 특수 기능</b><p>나이트는 카드 교체, 비숍은 베팅 상한 15칩, 룩은 커뮤니티 카드 한 장 미리보기, 퀸은 손패 3장 선택입니다. 킹은 마지막 커뮤니티 카드 선택, 손패 3장입니다.</p></div></div><div class="gds"><div class="gdi" data-i="3"></div><div class="gdx"><b>4. 승패 결정 방식</b><p>체크메이트를 하거나, 킹 포획 쇼다운에서 이기거나, 상대의 칩이 0이 되면 승리합니다. 스테일메이트는 칩이 더 많은 쪽이 이깁니다.</p></div></div></div></div><div class="gdn"><button class="gar" data-a="gp" aria-label="이전">‹</button><span class="gdd"><i data-a="gdt" data-v="0"></i><i data-a="gdt" data-v="1"></i><i data-a="gdt" data-v="2"></i><i data-a="gdt" data-v="3"></i></span><button class="gar" data-a="gn" aria-label="다음">›</button></div></div></div></div>
@@ -1322,6 +1394,7 @@ const IC={
  shield:SVG('<path d="M12 3l8 3v6c0 4.8-3.4 8.2-8 9-4.6-.8-8-4.2-8-9V6l8-3z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/>'),
  globe:SVG('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/>'),
  star:SVG('<path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.9l-5.25 2.8 1-5.85L3.5 9.7l5.9-.9z"/>'),
+down:SVG('<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>'),
  chart:SVG('<path d="M4 20V4M4 20h16"/><path d="M7.5 15l3.5-4 3 2.5L19 7"/>'),
  chip:SVG('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>'),
  swords:SVG('<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5M5 14l4 4M7 17l-3 3M3 19l2 2"/>'),
@@ -1345,12 +1418,13 @@ const fbNowS=()=>{try{return fbNow()}catch(e){return Date.now()}};
 async function dbReady(){await loadFb();if(!fbDb)throw new Error('서버에 연결하지 못했습니다.');if(!fbOn)await fbWake(5000)}
 const spinH=t=>`<div class="pgl"><div class="spin"></div><div class="mu">${t||'불러오는 중입니다...'}</div></div>`;
 const emptyH=(ic,t,s)=>`<div class="pge"><span class="pgei">${ic}</span><b>${t}</b>${s?`<span class="mu">${s}</span>`:''}</div>`;
-function pubClean(uid,o){o=o||{};const w=Math.round(nz(o.w,0,0,1e7)),l=Math.round(nz(o.l,0,0,1e7)),d=Math.round(nz(o.d,0,0,1e7));return{uid:String(uid),n:String(o.n||'플레이어').slice(0,16),r:Math.round(nz(o.r,1000,0,4000)),pk:Math.round(nz(o.pk,1000,0,4000)),w,l,d,g:w+l+d,av:safeAv(o.av||''),m:String(o.m||'').slice(0,120),a:String(o.a||'').split(',').filter(x=>/^[a-z0-9_]{2,20}$/.test(x)),t:nz(o.t,0,0,Number.MAX_SAFE_INTEGER)}}
+function pubClean(uid,o){o=o||{};const w=Math.round(nz(o.w,0,0,1e7)),l=Math.round(nz(o.l,0,0,1e7)),d=Math.round(nz(o.d,0,0,1e7));return{uid:String(uid),n:String(o.n||'플레이어').slice(0,16),r:Math.round(nz(o.r,1000,0,4000)),pk:Math.round(nz(o.pk,1000,0,4000)),w,l,d,g:w+l+d,av:safeAv(o.av||''),m:String(o.m||'').slice(0,120),a:String(o.a||'').split(',').filter(x=>/^[a-z0-9_]{2,20}$/.test(x)),t:nz(o.t,0,0,Number.MAX_SAFE_INTEGER),js:nz(o.js,0,0,Number.MAX_SAFE_INTEGER),h:arr(o.h).slice(-60).map(v=>Math.round(nz(v,1000,0,4000))),gs:arr(o.gs).slice(0,10).filter(g=>g&&typeof g==='object').map(g=>({t:nz(g.t,0,0,Number.MAX_SAFE_INTEGER),k:g.k==='random'?'random':'friend',op:String(g.op||'상대').slice(0,16),orat:Math.round(nz(g.orat,0,0,4000)),res:['승','패','무'].includes(g.res)?g.res:'무',d:Math.round(nz(g.d,0,-1000,1000))}))}}
+const arr=v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.keys(v).sort((x,y)=>x-y).map(k=>v[k]):[];
 const wrOf=q=>q.g?Math.round(q.w/q.g*100):0;
 /* ================= 메뉴 (기능 선택) ================= */
 const MENU_ITEMS=[
  ['rank','순위표','레이팅 순위',IC.rank],['friends','친구','친구 추가·대결 신청',IC.users],['watch','관전','진행 중인 게임 보기',IC.eye],
- ['tut','튜토리얼','처음이라면 여기부터',IC.book],['ach','업적과 배지','달성한 업적 보기',IC.medal],['acct','내 프로필','전적·레이팅·계정',IC.user],
+ ['tut','튜토리얼','처음이라면 여기부터',IC.book],['ach','업적','달성한 업적 보기',IC.medal],['acct','내 프로필','전적·레이팅·계정',IC.user],
  ['rules','규칙·족보','전체 규칙 보기',IC.rules],['fb','건의하기','개발자에게 의견 보내기',IC.msg],['set','설정','테마·카드·칩',IC.set]];
 const FEAT_ITEMS=[['chat','게임 중 채팅','온라인 게임에서 상대와 채팅합니다.'],['spec','내 게임 관전 허용','다른 사람이 내 온라인 게임을 볼 수 있습니다.'],['inv','대결 신청 받기','친구의 도전 신청을 받습니다.'],['achpop','업적 달성 알림','업적을 달성하면 알림을 띄웁니다.']];
 function menuH(){const sw=(on,a,v,l,s)=>`<button class="swrow mfr" data-a="${a}" data-v="${v}" role="switch" aria-checked="${on?'true':'false'}"><span class="mfl"><b>${l}</b><span class="mu">${s}</span></span><span class="sw${on?' on':''}"><i></i></span></button>`;
@@ -1358,7 +1432,7 @@ function menuH(){const sw=(on,a,v,l,s)=>`<button class="swrow mfr" data-a="${a}"
 function menuOpen(){let m=$('#menu');if(!m)return;m.querySelector('.mnu-p').innerHTML=menuH();m.classList.add('on');m.setAttribute('aria-hidden','false');document.body.classList.add('mnuon');setTimeout(()=>{const b=m.querySelector('.mt');if(b&&matchMedia('(pointer:fine)').matches)b.focus({preventScroll:true})},60)}
 function menuClose(){const m=$('#menu');if(!m||!m.classList.contains('on'))return;m.classList.remove('on');m.setAttribute('aria-hidden','true');document.body.classList.remove('mnuon')}
 function menuRefresh(){const m=$('#menu');if(m&&m.classList.contains('on')){const b=m.querySelector('.mnu-b'),st=b?b.scrollTop:0;m.querySelector('.mnu-p').innerHTML=menuH();const nb=m.querySelector('.mnu-b');if(nb)nb.scrollTop=st}}
-function feature(v){menuClose();if(isPg(v))return pgOpen(v);if(v==='tut')return tutM(0);if(v==='ach')return achM();if(v==='fb')return fbM();if(v==='rules')return A.rules();if(v==='set')return settingsM();if(v==='acct')return profClick()}
+function feature(v){menuClose();if(isPg(v))return pgOpen(v);if(v==='tut')return tutStart();if(v==='ach')return achM();if(v==='fb')return fbM();if(v==='rules')return A.rules();if(v==='set')return settingsM();if(v==='acct')return profClick()}
 function featToggle(b){const k=b.dataset.v,on=!featOn(k);featSet(k,on);menuRefresh();
  if(k==='chat'){if(G)render();toast(on?'게임 중 채팅을 켰습니다.':'게임 중 채팅을 껐습니다.')}
  else if(k==='spec'){if(!on)liveDel();else liveSync(true);if(mode==='on'&&!isHost&&conn&&conn.open)try{conn.send({t:'pref',sp:on?1:0})}catch(e){}toast(on?'내 게임 관전을 허용했습니다.':'내 게임 관전을 막았습니다.')}
@@ -1392,7 +1466,7 @@ function loginCard(msg){return`<div class="card pgx"><b>로그인이 필요합�
 /* ---- 친구 ---- */
 var FRQ='';
 async function friendsLoad(T){if(!ACC||!fbUser){if(T!==PGT)return;$('#pgc').innerHTML=loginCard('친구 기능은 로그인한 뒤 사용할 수 있습니다.');return}
- await dbReady();const ids=await myFriends();const R=await Promise.all(ids.map(async id=>{const q=await pubGet(id).catch(()=>null);if(!q)return null;q.on=await onlineOf(id);return q}));if(T!==PGT)return;
+ await dbReady();const ids=await myFriends();friendAch(ids);const R=await Promise.all(ids.map(async id=>{const q=await pubGet(id).catch(()=>null);if(!q)return null;q.on=await onlineOf(id);return q}));if(T!==PGT)return;
  const F=R.filter(Boolean).sort((a,b)=>(b.on?1:0)-(a.on?1:0)||b.r-a.r);
  const myLink=location.origin+ROOT+'profile?u='+encodeURIComponent(ACC.id);
  $('#pgc').innerHTML=`<div class="card frs"><b>친구 찾기</b><form class="srch" id="frf"><span class="sri">${IC.search}</span><input id="frq" placeholder="닉네임으로 검색" maxlength="16" autocomplete="off" value="${esc(FRQ)}"><button class="g" type="submit">검색</button></form><div id="frr"></div><div class="frl"><span class="mu">내 프로필 링크를 보내면 친구가 바로 찾아올 수 있습니다.</span><button class="cbtn" data-a="cpy" data-k="프로필 링크" data-v="${esc(myLink)}">${IC.link}<span class="cbl">내 프로필 링크 복사</span></button></div></div>
@@ -1405,19 +1479,39 @@ async function frSearch(q){q=String(q||'').trim().toLowerCase().slice(0,16);FRQ=
  try{await dbReady();const s=await fbDb.ref('pub').orderByChild('nl').startAt(q).endAt(q+'').limitToFirst(20).once('value');if(T!==PGT||!$('#frr'))return;const L=[];s.forEach(c=>{if(!ACC||c.key!==ACC.id)L.push(pubClean(c.key,c.val()))});const fr=new Set(await myFriends());
   $('#frr').innerHTML=L.length?`<div class="fls srl">${L.map(q2=>`<div class="flr"><button class="flp" data-a="usr" data-u="${esc(q2.uid)}"><img class="av" src="${q2.av||IM.wp}" alt=""><span class="rkm"><b>${esc(q2.n)}</b><span class="mu">레이팅 ${q2.r} · ${q2.g}판</span></span></button>${fr.has(q2.uid)?`<span class="fok">${IC.check}<span>친구</span></span>`:`<button class="sm" data-a="fra" data-u="${esc(q2.uid)}">친구 추가</button>`}</div>`).join('')}</div>`:`<p class="mu" style="margin:10px 2px 0">'${esc(q)}'(으)로 시작하는 닉네임을 찾지 못했습니다.</p>`}
  catch(e){if($('#frr'))$('#frr').innerHTML=`<p class="er">검색하지 못했습니다. 잠시 후 다시 시도해 주세요.</p>`}}
-async function frAdd(uid,b){if(!ACC||!fbUser)return guideM('친구 기능은 로그인한 뒤 사용할 수 있습니다.');if(uid===fbUser.uid)return;if(b)b.disabled=true;try{await dbReady();const n=(await myFriends()).length;if(n>=200)throw new Error('친구는 최대 200명까지 추가할 수 있습니다.');await fbDb.ref('friends/'+fbUser.uid+'/'+uid).set(fbNowS());achGrant(['friend']);toast('친구로 추가했습니다.');if(cv==='friends'||cv==='user')renderPg(cv)}catch(e){if(b)b.disabled=false;toast(e&&/200명/.test(e.message||'')?e.message:'친구를 추가하지 못했습니다. 잠시 후 다시 시도해 주세요.')}}
+async function frAdd(uid,b){if(!ACC||!fbUser)return guideM('친구 기능은 로그인한 뒤 사용할 수 있습니다.');if(uid===fbUser.uid)return;if(b)b.disabled=true;try{await dbReady();const n=(await myFriends()).length;if(n>=200)throw new Error('친구는 최대 200명까지 추가할 수 있습니다.');await fbDb.ref('friends/'+fbUser.uid+'/'+uid).set(fbNowS());friendAch(await myFriends().catch(()=>[uid]));toast('친구로 추가했습니다.');if(cv==='friends'||cv==='user')renderPg(cv)}catch(e){if(b)b.disabled=false;toast(e&&/200명/.test(e.message||'')?e.message:'친구를 추가하지 못했습니다. 잠시 후 다시 시도해 주세요.')}}
 async function frDel(uid){if(!fbUser)return;try{await fbDb.ref('friends/'+fbUser.uid+'/'+uid).remove();toast('친구 목록에서 삭제했습니다.');if(cv==='friends'||cv==='user')renderPg(cv)}catch(e){toast('삭제하지 못했습니다.')}}
 /* ---- 프로필 ---- */
+/* ---- 프로필 (개인 페이지와 같은 구성, 편집만 불가) ---- */
+var PUBV=null;
+const KLN={random:'무작위',friend:'친선',ai:'AI'};
+function recH(w,l,d,pk){const t=w+l+d,wr=t?Math.round(w/t*100):0;return`<div class="card a-rec"><b>전적</b><div class="st" style="margin-top:8px"><div><b>${w}</b><span class="mu">승</span></div><div><b>${l}</b><span class="mu">패</span></div><div><b>${d}</b><span class="mu">무</span></div><div><b>${wr}%</b><span class="mu">승률</span></div></div><div class="mu" style="margin-top:8px">최고 레이팅 ${pk}</div></div>`}
+function achCard(ids,ts,act){const vis=ids.filter(id=>ACHS.some(a=>a.id===id)),top=vis.slice(0,2).map(id=>ACHS.find(a=>a.id===id));
+ return`<div class="card a-ach"><div class="cdh"><b>업적</b><span class="mu">${vis.length} / ${ACHS.length}</span></div>${top.length?`<div class="bdgs two">${top.map(a=>badgeH(a,true,ts&&ts[a.id])).join('')}</div>`:`<p class="mu a-none">아직 달성한 업적이 없습니다.</p>`}<button class="awide" data-a="${act}">${IC.medal}<span>전체 업적 보기</span></button></div>`}
 async function userLoad(T){await dbReady();const uid=PGU;if(!/^[A-Za-z0-9_-]{4,64}$/.test(uid)){if(T!==PGT)return;$('#pgc').innerHTML=emptyH(IC.user,'프로필을 찾을 수 없습니다.','링크가 올바른지 확인해 주세요.');return}
  const [q,on,isF]=await Promise.all([pubGet(uid),onlineOf(uid),fbUser?fbDb.ref('friends/'+fbUser.uid+'/'+uid).once('value').then(s=>!!s.val()).catch(()=>false):Promise.resolve(false)]);if(T!==PGT)return;
  if(!q){$('#pgc').innerHTML=emptyH(IC.user,'프로필을 찾을 수 없습니다.','아직 서버에 프로필이 저장되지 않은 플레이어입니다.');return}
- document.title=q.n+' · Texas Chess';const mine=ACC&&ACC.id===uid,got=new Set(q.a);
- const btns=mine?`<button class="g" data-a="prof">내 계정 관리</button><button class="cbtn" data-a="cpy" data-k="프로필 링크" data-v="${esc(location.origin+ROOT+'profile?u='+encodeURIComponent(uid))}">${IC.link}<span class="cbl">프로필 링크 복사</span></button>`
-  :`${isF?`<button class="frb on" data-a="frd" data-u="${esc(uid)}">${IC.check}<span>친구</span></button>`:`<button data-a="fra" data-u="${esc(uid)}">${IC.users}<span>친구 추가</span></button>`}<button class="g" data-a="chl" data-u="${esc(uid)}" ${on&&!on.g?'':'disabled'}>${IC.swords}<span>도전하기</span></button>`;
- $('#pgc').innerHTML=`<div class="card upf"><div class="uph"><img class="av big" src="${q.av||IM.wp}" alt=""><div class="upn"><h3>${esc(q.n)}${mine?' <i class="tag">나</i>':''}</h3><div>${stH(on)}</div>${q.m?`<p class="mu upm">${esc(q.m)}</p>`:''}</div></div>
- <div class="ups"><div><b>${q.r}</b><span class="mu">레이팅</span></div><div><b>${q.pk}</b><span class="mu">최고 레이팅</span></div><div><b>${q.w}<small>승</small> ${q.l}<small>패</small> ${q.d}<small>무</small></b><span class="mu">온라인 전적</span></div><div><b>${wrOf(q)}%</b><span class="mu">승률</span></div></div>
- <div class="row upb">${btns}</div>${!mine&&!(on&&!on.g)?`<p class="mu upx">${on?'상대가 지금 게임 중이라 도전할 수 없습니다.':'상대가 접속해 있을 때 도전할 수 있습니다.'}</p>`:''}</div>
- <div class="card"><div class="cdh"><b>업적과 배지</b><span class="mu">${ACHS.filter(a=>got.has(a.id)).length} / ${ACHS.length}</span></div><div class="bdgs">${ACHS.map(a=>badgeH(a,got.has(a.id))).join('')}</div></div>`}
+ PUBV=q;document.title=q.n+' · Texas Chess';const mine=ACC&&ACC.id===uid,canC=on&&!on.g;
+ const btns=mine?`<button class="g" data-a="prof">${IC.user}<span>내 계정 관리</span></button>`
+  :`${isF?`<button class="frb on" data-a="frd" data-u="${esc(uid)}">${IC.check}<span>친구</span></button>`:`<button data-a="fra" data-u="${esc(uid)}">${IC.users}<span>친구 추가</span></button>`}<button class="g" data-a="chl" data-u="${esc(uid)}" ${canC?'':'disabled'}>${IC.swords}<span>도전하기</span></button>`;
+ const gl=q.gs.map(g=>`<tr><td>${new Date(g.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</td><td>${KLN[g.k]||'친선'}</td><td>${esc(g.op)}${g.k==='ai'?'':' ('+g.orat+')'}</td><td class="${g.res=='승'?'gw':g.res=='패'?'gl2':''}"><b>${g.res}</b></td><td>${g.k==='ai'?'-':(g.d>=0?'+':'')+g.d}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">공개된 기록이 없습니다.</td></tr>';
+ $('#pgc').innerHTML=`<div class="acg">
+ <div class="card a-info"><div class="acr"><img class="av big" src="${q.av||IM.wp}" alt=""><div style="flex:1;min-width:0"><div class="a-nick">${esc(q.n)}${mine?' <i class="tag">나</i>':''}</div><div class="mu">${stH(on)}${q.js?' · 가입일 '+new Date(q.js).toLocaleDateString('ko-KR'):''}</div><div class="rt">${q.r}<span class="mu"> 레이팅</span></div>${q.m?`<div class="a-memo">${esc(q.m)}</div>`:''}</div></div><div class="row aib">${btns}</div>${!mine&&!canC?`<p class="mu upx">${on?'상대가 지금 게임 중이라 도전할 수 없습니다.':'상대가 접속해 있을 때 도전할 수 있습니다.'}</p>`:''}</div>
+ <div class="card a-edit"><b>프로필</b><div class="fm ro"><label class="mu">닉네임</label><div class="rof">${esc(q.n)}</div><label class="mu">프로필 메모</label><div class="rof rom">${q.m?esc(q.m):'<span class="mu">작성한 소개가 없습니다.</span>'}</div></div></div>
+ ${recH(q.w,q.l,q.d,q.pk)}${achCard(q.a,null,'pach')}</div>
+ <div class="card"><b>최근 게임</b><div class="mu" style="margin:2px 0 4px">최근 10판까지 공개됩니다.</div><div class="tsc"><table class="gtb" style="margin-top:4px"><colgroup><col style="width:16%"><col style="width:15%"><col style="width:39%"><col style="width:14%"><col style="width:16%"></colgroup><tr><td class="mu">날짜</td><td class="mu">모드</td><td class="mu">상대</td><td class="mu">결과</td><td class="mu">변동</td></tr>${gl}</table></div></div>
+ <div class="card"><b>레이팅 추이</b>${spark(q.h)}</div>`}
+function picM(){if(!ACC)return;openM(`<div class="mxw"><button class="dg xb" data-a="cm" aria-label="닫기" title="닫기">✕</button></div><h3 class="mxh" style="margin:0 0 4px;color:var(--gr)">프로필 사진 변경</h3><p class="mu" style="margin:0 0 12px">사진을 올리거나 기본 사진을 사용할 수 있습니다.</p><div class="pcm"><button data-a="picu"><img class="av big" src="${safeAv(ACC.avatar)||IM.wp}" alt=""><b>사진 업로드하기</b><span class="mu">내 기기에서 사진 고르기</span></button><button data-a="picd2"><img class="av big" src="${IM.wp}" alt=""><b>기본 사진</b><span class="mu">흰색 폰 사진 사용</span></button></div>`);$('#mxc').style.maxWidth='440px'}
+renderAcct=function(){const p=ACC;if(!p){view('home');return}
+ const gl=(p.games||[]).map((g,i)=>{const rp=g.fr&&g.fr.length;return`<tr${rp?` class="rowlink" data-a="rp" data-i="${i}"`:''}><td>${new Date(g.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</td><td>${KLN[g.k]||'친선'}</td><td>${esc(g.op)}${g.k==='ai'?'':' ('+g.orat+')'}</td><td class="${g.res=='승'?'gw':g.res=='패'?'gl2':''}"><b>${g.res}</b></td><td>${g.k==='ai'?'-':(g.d>=0?'+':'')+g.d}</td><td>${rp?'<span class="pl2">보기</span>':'<span class="mu">-</span>'}</td></tr>`}).join('')||'<tr><td colspan="6" class="mu">아직 기록이 없습니다.</td></tr>';
+ const own=p.ach||{},ids=Object.keys(own).filter(id=>ACHS.some(a=>a.id===id)).sort((a,b)=>own[b]-own[a]);
+ $('#acct').innerHTML=`<div class="acg">
+ <div class="card a-info"><div class="acr"><img class="av big" src="${safeAv(p.avatar)||IM.wp}" alt=""><input type="file" id="pf" accept="image/*" hidden><div style="flex:1;min-width:0"><div class="a-nick">${esc(p.nick)}</div><div class="mu">${p.google?'구글 계정':'아이디: '+esc(p.uname||p.id)} · 가입일 ${new Date(p.ts).toLocaleDateString('ko-KR')}</div><div class="rt">${p.rating}<span class="mu"> 레이팅</span></div>${p.memo?`<div class="a-memo">${esc(p.memo)}</div>`:''}</div></div><div class="row aib"><button data-a="picm">${IC.user}<span>사진 변경</span></button>${fbUser?`<button data-a="usr" data-u="${esc(p.id)}">${IC.eye}<span>공개 프로필 보기</span></button>`:''}</div></div>
+ <div class="card a-edit"><b>프로필 편집</b><div class="fm"><label class="mu">닉네임</label><input id="pn" value="${esc(p.nick)}" maxlength="16"><label class="mu">프로필 메모</label><textarea id="pm" maxlength="120" rows="3" placeholder="자신을 소개하는 한마디를 남겨 보세요.">${esc(p.memo||'')}</textarea><button class="g" data-a="psave">저장</button></div></div>
+ ${recH(p.w,p.l,p.d,p.peak||p.rating)}${achCard(ids,own,'go" data-v="ach')}</div>
+ <div class="card"><b>최근 게임</b><div class="mu" style="margin:2px 0 4px">AI 대결과 온라인 게임 기록이 저장됩니다. 줄을 누르면 게임을 다시 볼 수 있습니다.</div><table class="gtb" style="margin-top:4px"><colgroup><col style="width:15%"><col style="width:14%"><col style="width:33%"><col style="width:12%"><col style="width:13%"><col style="width:13%"></colgroup><tr><td class="mu">날짜</td><td class="mu">모드</td><td class="mu">상대</td><td class="mu">결과</td><td class="mu">변동</td><td class="mu">다시보기</td></tr>${gl}</table></div>
+ <div class="card"><b>레이팅 추이</b>${spark(p.hist)}</div>
+ <div class="card"><b>계정 설정</b><div class="row" style="margin-top:8px">${p.google?'':'<button data-a="pw">비밀번호 변경</button>'}<button data-a="out">로그아웃</button><button class="dg" data-a="del">계정 삭제</button></div></div>`};
 /* ---- 도전 (대결 신청) ---- */
 var CHAL=null,CHAL_ARM=false,INVREF=null,INVCB=null,INVRM=null,INV=null,INVRS=null,INVRSCB=null;
 async function chal(uid){if(!ACC||!fbUser){return guideM('대결 신청은 로그인한 뒤 사용할 수 있습니다.')}if(uid===fbUser.uid)return;if(mode==='on'&&G&&!G.over)return toast('게임 중에는 대결을 신청할 수 없습니다.');
@@ -1450,48 +1544,64 @@ function presStop(){if(!PRES)return;const P=PRES;PRES=null;try{P.ic.off('value',
 function presGame(g){g=g?1:0;if(g===PRESG)return;PRESG=g;if(PRES)PRES.ref.child('g').set(g).catch(()=>{})}
 /* ---- 공개 프로필 (순위표·친구용 요약) ---- */
 var PUBLAST='';
-function pubSync(p){if(!p||!fbUser||!fbDb||p.id!==fbUser.uid)return;const nk=String(p.nick||'플레이어').slice(0,16),d={n:nk,nl:nk.toLowerCase(),r:Math.round(+p.rating||1000),pk:Math.round(+p.peak||1000),w:p.w|0,l:p.l|0,d:p.d|0,av:safeAv(p.avatar||''),m:String(p.memo||'').slice(0,120),a:Object.keys(p.ach||{}).join(',')},j=JSON.stringify(d);if(j===PUBLAST)return;PUBLAST=j;d.t=fbNowS();fbDb.ref('pub/'+p.id).set(d).catch(()=>{PUBLAST=''})}
-/* ================= 업적과 배지 ================= */
+/* 개발자(예준) 계정 uid: 내 프로필 링크(…/profile?u=여기 값)를 넣으면 '개발자의 친구' 히든 업적이 작동합니다. */
+const DEV_UIDS=[];
+function pubSync(p){if(!p||!fbUser||!fbDb||p.id!==fbUser.uid)return;const nk=String(p.nick||'플레이어').slice(0,16),own=p.ach||{};
+ const d={n:nk,nl:nk.toLowerCase(),r:Math.round(+p.rating||1000),pk:Math.round(+p.peak||1000),w:p.w|0,l:p.l|0,d:p.d|0,av:safeAv(p.avatar||''),m:String(p.memo||'').slice(0,120),
+  a:Object.keys(own).sort((x,y)=>own[y]-own[x]).join(','),h:(p.hist||[]).slice(-40).map(v=>Math.round(+v||0)),js:Math.round(+p.ts||0),
+  gs:(p.games||[]).filter(g=>g&&g.k!=='ai').slice(0,10).map(g=>({t:Math.round(+g.t||0),k:g.k==='random'?'random':'friend',op:String(g.op||'상대').slice(0,16),orat:Math.round(+g.orat||0),res:['승','패','무'].includes(g.res)?g.res:'무',d:Math.round(+g.d||0)}))},j=JSON.stringify(d);
+ if(j===PUBLAST)return;PUBLAST=j;d.t=fbNowS();fbDb.ref('pub/'+p.id).set(d).catch(()=>{PUBLAST=''})}
+/* ================= 업적 ================= */
 const ACHS=[
  {id:'first_win',n:'첫 승리',d:'어떤 게임이든 처음으로 승리하세요.',i:'trophy',t:1},
  {id:'mate',n:'체크메이트',d:'체크메이트로 게임에서 승리하세요.',i:'pc:bk',t:1},
  {id:'kingcap',n:'킹 사냥꾼',d:'킹 포획 쇼다운에서 이겨 승리하세요.',i:'pc:wk',t:2},
  {id:'chipout',n:'칩 싹쓸이',d:'상대의 칩을 모두 따내 승리하세요.',i:'chip',t:2},
  {id:'comeback',n:'대역전',d:'내 칩이 5개 이하로 떨어졌던 게임에서 승리하세요.',i:'up',t:3},
+ {id:'comeback2',n:'초대역전',d:'내 칩이 1개까지 떨어졌던 게임에서 승리하세요.',i:'up',t:4},
+ {id:'ai_hard',n:'기계를 넘어서',d:'AI(어려움)를 상대로 승리하세요.',i:'pc:bn',t:3},
  {id:'pawn_queen',n:'폰으로 퀸 잡기',d:'폰으로 공격한 쇼다운에서 이겨 상대 퀸을 잡으세요.',i:'pc:wp',t:2},
  {id:'bluff',n:'블러핑 성공',d:'내가 공격한 쇼다운에서 상대를 폴드시키세요.',i:'mask',t:1},
  {id:'defend',n:'철벽 방어',d:'방어자로 쇼다운에서 승리하세요.',i:'shield',t:1},
  {id:'bigpot',n:'큰 판',d:'한 번의 쇼다운에서 팟 30칩 이상을 가져오세요.',i:'chip',t:2},
- {id:'fullhouse',n:'풀하우스',d:'쇼다운에서 풀하우스 이상의 족보를 완성하세요.',i:'card:FH',t:1},
- {id:'quads',n:'포카드',d:'쇼다운에서 포카드 이상의 족보를 완성하세요.',i:'card:4K',t:2},
+ {id:'fullhouse',n:'풀하우스',d:'쇼다운에서 풀하우스를 완성하세요.',i:'card:FH',t:1},
+ {id:'quads',n:'포카드',d:'쇼다운에서 포카드를 완성하세요.',i:'card:4K',t:2},
  {id:'sflush',n:'스트레이트 플러시',d:'쇼다운에서 스트레이트 플러시를 완성하세요.',i:'card:SF',t:3},
- {id:'royal',n:'로열 플러시 완성',d:'같은 무늬의 10·J·Q·K·A로 로열 플러시를 완성하세요.',i:'card:A♠',t:4},
- {id:'ai_hard',n:'기계를 넘어서',d:'AI(어려움)를 상대로 승리하세요.',i:'pc:bn',t:3},
  {id:'online1',n:'온라인 데뷔',d:'온라인 게임에서 처음으로 승리하세요.',i:'globe',t:1},
  {id:'online10',n:'10승 달성',d:'온라인 게임에서 10번 승리하세요.',i:'star',t:2},
  {id:'r1200',n:'레이팅 1200',d:'온라인 레이팅 1200을 달성하세요.',i:'chart',t:2},
  {id:'r1500',n:'레이팅 1500',d:'온라인 레이팅 1500을 달성하세요.',i:'chart',t:3},
+ {id:'r1800',n:'레이팅 1800',d:'온라인 레이팅 1800을 달성하세요.',i:'chart',t:4},
+ {id:'r2000',n:'레이팅 2000',d:'온라인 레이팅 2000을 달성하세요.',i:'chart',t:4},
  {id:'tutorial',n:'첫걸음',d:'튜토리얼을 끝까지 완료하세요.',i:'book',t:1},
  {id:'friend',n:'친구 만들기',d:'친구를 한 명 이상 추가하세요.',i:'users',t:1},
- {id:'watcher',n:'관전자',d:'다른 사람의 게임을 관전해 보세요.',i:'eye',t:1}];
-const TIERN=['','브론즈','실버','골드','레전드'];
+ {id:'watcher',n:'관전자',d:'다른 사람의 게임을 관전해 보세요.',i:'eye',t:1},
+ {id:'feedback',n:'소중한 의견',d:'개발자에게 건의사항을 보내세요.',i:'msg',t:1},
+ {id:'devfriend',n:'개발자의 친구',d:'개발자를 친구로 추가하세요.',i:'star',t:3,h:1},
+ {id:'royal',n:'예?????',d:'로열 스트레이트 플러시를 완성하세요.',i:'card:A♠',t:4,h:1},
+ {id:'insider',n:'인싸시네요!',d:'친구를 30명 이상 추가하세요.',i:'users',t:3,h:1},
+ {id:'tilt',n:'괜찮아요...?',d:'온라인 게임에서 10번 연속으로 지세요.',i:'down',t:2,h:1}];
+const TIERN=['','브론즈','실버','골드','다이아'];
 function achIcon(i){if(i.startsWith('pc:'))return`<img src="${IM[i.slice(3)]}" alt="">`;if(i.startsWith('card:'))return`<span class="bcd">${esc(i.slice(5))}</span>`;return IC[i]||IC.medal}
-function badgeH(a,got,ts){return`<div class="bdg t${a.t}${got?'':' lk'}" title="${esc(a.n+' — '+a.d)}"><div class="bdi">${achIcon(a.i)}${got?'':`<span class="bdl">${IC.lock}</span>`}</div><div class="bdt"><b>${a.n}</b><span>${a.d}</span>${got&&ts?`<em>${new Date(ts).toLocaleDateString('ko-KR')} 달성</em>`:''}</div></div>`}
-function achM(){const own=ACC&&ACC.ach||{},n=ACHS.filter(a=>own[a.id]).length;
- openM(`<div class="mxw"><button class="dg xb" data-a="cm" aria-label="닫기" title="닫기">✕</button></div><h3 class="mxh" style="margin:0 0 4px;color:var(--gr)">업적과 배지</h3><p class="mu" style="margin:0 0 10px">${ACC?`<b>${n}</b> / ${ACHS.length}개 달성 · 달성한 배지는 프로필에 표시됩니다.`:'로그인하시면 업적이 계정에 저장되고 프로필에 배지가 표시됩니다.'}</p><div class="apg"><div class="apb" style="width:${Math.round(n/ACHS.length*100)}%"></div></div><div class="bdgs full">${[...ACHS].sort((x,y)=>(own[y.id]?1:0)-(own[x.id]?1:0)).map(a=>badgeH(a,!!own[a.id],own[a.id])).join('')}</div>${ACC?'':'<div class="row" style="margin-top:12px"><button class="g" data-a="lg">로그인</button><button data-a="sg">회원가입</button></div>'}`);$('#mxc').style.maxWidth='620px'}
+function badgeH(a,got,ts){const hid=a.h&&!got;return`<div class="bdg t${a.t}${got?'':' lk'}${a.h?' hd':''}" title="${esc(hid?'히든 업적':a.n+' — '+a.d)}"><div class="bdi">${hid?'<span class="bq">?</span>':achIcon(a.i)}${got?'':`<span class="bdl">${IC.lock}</span>`}</div><div class="bdt"><b>${hid?'???':a.n}${a.h?'<i class="hdt">히든</i>':''}</b><span>${hid?'숨겨진 업적입니다. 조건을 찾아보세요!':a.d}</span>${got&&ts?`<em>${new Date(ts).toLocaleDateString('ko-KR')} 달성</em>`:''}</div></div>`}
+function achM(other){const own=other?null:(ACC&&ACC.ach||{}),got=other?new Set(other.a):new Set(Object.keys(own)),n=ACHS.filter(a=>got.has(a.id)).length,ts=id=>own?own[id]:0;
+ const sorted=[...ACHS].sort((x,y)=>(got.has(y.id)?1:0)-(got.has(x.id)?1:0)||(ts(y.id)||0)-(ts(x.id)||0));
+ openM(`<div class="mxw"><button class="dg xb" data-a="cm" aria-label="닫기" title="닫기">✕</button></div><h3 class="mxh" style="margin:0 0 4px;color:var(--gr)">${other?esc(other.n)+'님의 업적':'업적'}</h3><p class="mu" style="margin:0 0 10px">${other||ACC?`<b>${n}</b> / ${ACHS.length}개 달성 · 히든 업적은 달성해야 내용이 공개됩니다.`:'로그인하시면 업적이 계정에 저장되고 프로필에 표시됩니다.'}</p><div class="apg"><div class="apb" style="width:${Math.round(n/ACHS.length*100)}%"></div></div><div class="bdgs full">${sorted.map(a=>badgeH(a,got.has(a.id),ts(a.id))).join('')}</div>${other||ACC?'':'<div class="row" style="margin-top:12px"><button class="g" data-a="lg">로그인</button><button data-a="sg">회원가입</button></div>'}`);$('#mxc').style.maxWidth='620px'}
 var ACHQ=[],ACHT=0;
 function achGrant(ids){if(!ACC||!ids||!ids.length)return;const p=prof(ACC.id)||ACC;p.ach=Object.assign({},p.ach||{});const nw=[];ids.forEach(id=>{if(!p.ach[id]&&ACHS.some(a=>a.id===id)){p.ach[id]=Date.now();nw.push(id)}});if(!nw.length)return;saveP(p);ACC=p;if(cv==='acct')renderAcct();if(featOn('achpop')){nw.forEach(id=>ACHQ.push(id));achShow()}}
-function achShow(){const el=$('#achpop');if(!el||ACHT||!ACHQ.length)return;const id=ACHQ.shift(),a=ACHS.find(x=>x.id===id);if(!a)return achShow();el.innerHTML=`<div class="bdg t${a.t}"><div class="bdi">${achIcon(a.i)}</div></div><div class="apt"><span>업적 달성 · ${TIERN[a.t]}</span><b>${a.n}</b><em>${a.d}</em></div>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');ACHT=setTimeout(()=>{el.classList.remove('on');ACHT=setTimeout(()=>{ACHT=0;achShow()},450)},3600)}
+function achShow(){const el=$('#achpop');if(!el||ACHT||!ACHQ.length)return;const id=ACHQ.shift(),a=ACHS.find(x=>x.id===id);if(!a)return achShow();el.innerHTML=`<div class="bdg t${a.t}"><div class="bdi">${achIcon(a.i)}</div></div><div class="apt"><span>${a.h?'히든 업적 달성!':'업적 달성'} · ${TIERN[a.t]}</span><b>${a.n}</b><em>${a.d}</em></div>`;el.classList.toggle('hid',!!a.h);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');ACHT=setTimeout(()=>{el.classList.remove('on');ACHT=setTimeout(()=>{ACHT=0;achShow()},450)},3600)}
 var ACHK={rec:null};
 function royalIn(ids){for(let s=0;s<4;s++){if([8,9,10,11,12].every(r=>ids.includes(s*13+r)))return true}return false}
-function achCheck(){if(!ACC||!G||!me||(mode!=='ai'&&mode!=='on'))return;if(ACHK.rec!==REC){ACHK={rec:REC,minc:99,done:!!G.over,lid:G.last&&G.last.id||null}}const add=[];
+function loseStreak(p){let n=0;for(const g of (p&&p.games)||[]){if(!g||g.k==='ai')continue;if(g.res==='패')n++;else break}return n}
+function achCheck(){if(!ACC||!G||!me||(mode!=='ai'&&mode!=='on')||TUTO)return;if(ACHK.rec!==REC){ACHK={rec:REC,minc:99,done:!!G.over,lid:G.last&&G.last.id||null}}const add=[];
  if(G.chips&&G.chips[me]!=null&&!G.over)ACHK.minc=Math.min(ACHK.minc,G.chips[me]);
  const L=G.last;if(L&&L.id&&L.id!==ACHK.lid){ACHK.lid=L.id;const att=L.a===me,dfn=L.e===me;if(att||dfn){const won=L.win===me,my=((att?L.pa:L.pd)||[]).concat(L.cm||[]).filter(x=>Number.isInteger(x)&&x>=0),hn=CN.indexOf(att?L.An:L.Dn);
   if(att&&L.aw&&String(L.ap).toLowerCase()==='p'&&String(L.dp).toLowerCase()==='q')add.push('pawn_queen');if(att&&L.fold)add.push('bluff');if(dfn&&won&&!L.fold)add.push('defend');if(won&&(+L.pot||0)>=30)add.push('bigpot');
-  if(!(dfn&&L.fold)){if(hn>=6)add.push('fullhouse');if(hn>=7)add.push('quads');if(hn>=8)add.push('sflush');if(royalIn(my))add.push('royal','sflush','quads','fullhouse')}}}
- if(G.over&&!ACHK.done&&REC){ACHK.done=true;const won=G.res===me,why=String(G.over);if(won){add.push('first_win');if(/체크메이트/.test(why))add.push('mate');if(/킹 포획/.test(why))add.push('kingcap');if(/칩 소진/.test(why))add.push('chipout');if(ACHK.minc<=5)add.push('comeback');if(mode==='ai'&&aiLv==='h')add.push('ai_hard');if(mode==='on')add.push('online1')}
-  if(mode==='on'){if((ACC.w|0)>=10)add.push('online10');if((ACC.peak|0)>=1200)add.push('r1200');if((ACC.peak|0)>=1500)add.push('r1500')}}
+  if(!(dfn&&L.fold)){const ry=royalIn(my);if(ry)add.push('royal');else if(hn===8)add.push('sflush');if(hn===7)add.push('quads');if(hn===6)add.push('fullhouse')}}}
+ if(G.over&&!ACHK.done&&REC){ACHK.done=true;const won=G.res===me,why=String(G.over);if(won){add.push('first_win');if(/체크메이트/.test(why))add.push('mate');if(/킹 포획/.test(why))add.push('kingcap');if(/칩 소진/.test(why))add.push('chipout');if(ACHK.minc<=5)add.push('comeback');if(ACHK.minc<=1)add.push('comeback2');if(mode==='ai'&&aiLv==='h')add.push('ai_hard');if(mode==='on')add.push('online1')}
+  if(mode==='on'){const pk=ACC.peak|0;if((ACC.w|0)>=10)add.push('online10');[1200,1500,1800,2000].forEach(r=>{if(pk>=r)add.push('r'+r)});if(loseStreak(ACC)>=10)add.push('tilt')}}
  if(add.length)achGrant([...new Set(add)])}
+function friendAch(ids){if(!ids)return;const a=[];if(ids.length)a.push('friend');if(ids.length>=30)a.push('insider');if(ids.some(id=>DEV_UIDS.includes(id)))a.push('devfriend');if(a.length)achGrant(a)}
 /* ================= 무승부 제안 / 기권 ================= */
 function drawOffer(side){if(!G||G.over||G.dro||G.pend)return 0;G.drc=G.drc||{w:0,b:0};if((G.drc[side]|0)>=3)return 0;G.drc[side]=(G.drc[side]|0)+1;G.dro=side;push();return 1}
 function drawAns(side,yes){if(!G||G.over||!G.dro||G.dro===side)return 0;if(yes){aiGen++;fin('d','무승부 (무승부 합의)');G.log='두 사람이 무승부에 합의했습니다.';G.dro=''}else{G.dro='';G.drd={by:side,id:rndHex(4)}}push();return 1}
@@ -1546,7 +1656,7 @@ function specExtra(){const w=PI&&PI.w?PI.w.name:'백',b=PI&&PI.b?PI.b.name:'흑'
 var TUI=0;
 const art=i=>{const e=document.querySelector('#home .gdi[data-i="'+i+'"]');if(e&&!e.innerHTML.trim())buildGuide();return e?e.innerHTML:''};
 const pcI=k=>`<img src="${IM[k]}" alt="">`;
-function TUT(){return[
+function TSLIDES(){return[
  {t:'Texas Chess에 오신 것을 환영합니다',p:'Texas Chess는 <b>체스</b>와 <b>포커</b>를 합친 2인 게임입니다. 체스로 판을 움직이다가, 상대 기물을 잡을 때마다 포커 한 판으로 승부를 가립니다. 차근차근 알려 드릴게요.',a:`<div class="tu0">${pcI('wk')}<span class="tux">×</span><div class="cards">${cd(51,'')}${cd(38,'')}</div></div>`},
  {t:'기본은 체스와 같습니다',p:'기물 배치와 움직이는 방법은 일반 체스와 똑같고, <b>백이 먼저</b> 둡니다. 캐슬링, 앙파상, 프로모션도 그대로 할 수 있습니다.',a:`<div class="tum">${[['wp','폰','앞으로 1칸, 잡을 땐 대각선'],['wn','나이트','L자 모양으로 점프'],['wb','비숍','대각선으로 쭉'],['wr','룩','가로·세로로 쭉'],['wq','퀸','모든 방향으로 쭉'],['wk','킹','모든 방향으로 1칸']].map(([k,n,d])=>`<div>${pcI(k)}<b>${n}</b><span>${d}</span></div>`).join('')}</div>`},
  {t:'잡으려고 하면 쇼다운!',p:'상대 기물을 잡는 수를 두면 바로 잡히지 않고 <b>쇼다운</b>이 시작됩니다. 포커에서 이겨야 기물을 잡을 수 있고, 지면 내 기물이 원래 자리로 돌아옵니다.',a:art(0)},
@@ -1557,10 +1667,80 @@ function TUT(){return[
  {t:'기물마다 특별한 능력이 있습니다',p:'나이트는 카드 1장 교체, 비숍은 베팅 상한 15칩, 룩은 커뮤니티 카드 1장 미리보기, 퀸은 손패 3장 선택. 킹이 잡힐 위기에는 마지막 커뮤니티 카드를 직접 고르고 손패도 3장 고릅니다.',a:art(2)},
  {t:'이렇게 이깁니다',p:'<b>체크메이트</b>를 하거나, <b>킹 포획</b> 쇼다운에서 이기거나, 상대의 <b>칩을 모두</b> 따내면 승리합니다. 온라인 게임에서는 결과에 따라 레이팅이 바뀝니다.',a:art(3)},
  {t:'준비 끝! 직접 해 볼까요?',p:'가장 좋은 연습 방법은 직접 두어 보는 것입니다. AI(쉬움)와 한 판 해 보세요. 게임 중에도 오른쪽 위 메뉴에서 규칙을 다시 볼 수 있습니다.',a:`<div class="tu0 done">${IC.check}</div>`,last:1}]}
-function tutM(i){const S=TUT();TUI=Math.max(0,Math.min(S.length-1,i|0));const s=S[TUI];
+function tutM(i){const S=TSLIDES();TUI=Math.max(0,Math.min(S.length-1,i|0));const s=S[TUI];
  openM(`<div class="mxw"><button class="dg xb" data-a="cm" aria-label="닫기" title="닫기">✕</button></div><div class="tut"><div class="tuk"><span class="mu">튜토리얼 ${TUI+1} / ${S.length}</span><div class="tpb"><i style="width:${Math.round((TUI+1)/S.length*100)}%"></i></div></div><div class="gdi tua">${s.a}</div><h3>${s.t}</h3><p>${s.p}</p>
- <div class="tun">${TUI?'<button data-a="tup">이전</button>':'<span></span>'}${s.last?'<button class="g" data-a="tud">AI(쉬움)와 연습하기</button>':'<button class="g" data-a="tun">다음</button>'}</div>${s.last?'<button class="tul" data-a="tur">규칙 전체 보기</button>':''}</div>`);$('#mxc').style.maxWidth='540px';if(s.last)tutDone()}
-function tutDone(){LS.set('choss_tut',1);achGrant(['tutorial']);document.querySelectorAll('.qk [data-v="tut"]').forEach(b=>b.classList.remove('new'))}
+ <div class="tun">${TUI?'<button data-a="tup">이전</button>':'<span></span>'}${s.last?'<button class="g" data-a="tst">튜토리얼 대국 시작</button>':'<button class="g" data-a="tun">다음</button>'}</div>${s.last?'<button class="tul" data-a="tur">규칙 전체 보기</button>':''}</div>`);$('#mxc').style.maxWidth='540px'}
+/* ================= 따라 하는 튜토리얼 (AI와 정해진 수로 연습) ================= */
+var TUTO=null,PRAC=false,COACH=null,TUTWARN=0;
+const TUTN=13;
+function tutCards(hw,hb,cm){const used=new Set([...hw,...hb,...cm]),rest=rnd([...Array(52).keys()].filter(x=>!used.has(x)));G.h.w=hw.slice();G.h.b=hb.slice();G.deck=rest.concat(cm.slice().reverse())}
+function tutStart(){if(mode==='on'&&G&&!G.over&&!expired)return toast('온라인 게임 중에는 튜토리얼을 시작할 수 없습니다.');closeM();menuClose();startAI('w','e');
+ TUTO={started:false,t:0};PRAC=false;
+ /* 1차 쇼다운: 내 손패 ♠A ♥A ♣7 ♦2 / AI ♥K ♦Q ♣5 ♠3 / 커뮤니티 ♦A ♣K ♥9 ♠4 */
+ tutCards([12,25,44,26],[24,36,42,1],[38,50,20,2]);PI[oth(me)]={name:'튜토리얼 AI',rating:0,rd:0,avatar:IM.bn,id:''};render()}
+function tutStage(){if(!TUTO||!G)return null;if(!TUTO.started)return'intro';const P=G.pend,n=(G.mv||[]).length;
+ if(P){const first=P.a==='w';if(P.ph==='pa')return first?'pa1':'ai_pa2';if(P.ph==='pd')return first?'ai_pd1':'pd2';if(P.ph==='ra')return first?'ra1':'ai_ra2';if(P.ph==='ca')return first?'ai_ca1':'ca2';return'wait'}
+ if(G.last&&G.last.id&&G.last.id!==dis)return n<=3?'res1':'res2';
+ if(n===0)return'e4';if(n===1)return'ai_d5';if(n===2)return'exd5';if(n===3)return'ai_qxd5';return'done'}
+const TUTX={
+ intro:[0,'튜토리얼에 오신 것을 환영합니다','AI와 짧은 대국을 두면서 Texas Chess를 익혀 볼게요. 이번 대국에서 AI는 정해진 수만 두고, 여러분은 <b>반짝이는 칸과 버튼</b>만 따라 누르면 됩니다.'],
+ e4:[1,'체스는 평소처럼 둡니다','기물이 움직이는 방법은 일반 체스와 같아요. <b>e2 폰</b>을 누른 다음 <b>e4</b>를 눌러 두 칸 앞으로 옮겨 보세요.'],
+ ai_d5:[2,'AI의 차례','AI가 수를 고르고 있어요...'],
+ exd5:[3,'잡으려고 하면 쇼다운!','AI가 폰을 d5로 옮겼어요. 내 <b>e4 폰</b>으로 <b>d5 폰</b>을 잡아 보세요. 체스와 달리 바로 잡히지 않고, 포커 승부인 <b>쇼다운</b>이 시작돼요.'],
+ pa1:[4,'손패 2장 고르기','잡히는 기물이 폰이라 양쪽이 칩을 <b>1개씩</b> 내서 팟을 만들었어요. 이제 손패 4장 중 <b>2장</b>을 골라요. 같은 숫자는 강한 족보가 되기 쉬우니 <b>A 두 장</b>을 고른 뒤 <b>선택 확정</b>을 눌러 보세요.'],
+ ai_pd1:[5,'AI가 카드를 고르는 중','방어하는 AI도 손패 2장을 고르고 있어요. 두 사람이 모두 고르면 <b>커뮤니티 카드 4장</b>이 공개돼요.'],
+ ra1:[6,'칩 올리기','커뮤니티 카드에 A가 한 장 더 나왔어요! 내 족보는 A <b>트리플</b>이라 아주 강해요. 공격한 사람은 칩을 더 걸 수 있어요. <b>+5</b>를 눌러 보세요.'],
+ ai_ca1:[7,'AI의 선택','AI가 <b>콜</b>(따라가기)할지 <b>폴드</b>(포기)할지 고르고 있어요...'],
+ res1:[8,'쇼다운 승리!','A 트리플이 AI의 K 원페어를 이겼어요. 그래서 d5 폰을 잡고 팟의 칩도 모두 가져왔어요. <b>확인</b>을 눌러 계속해요.'],
+ ai_qxd5:[9,'AI의 반격','AI가 수를 고르고 있어요...'],
+ ai_pa2:[9,'이번엔 방어할 차례','AI의 <b>퀸</b>이 d5 폰을 잡으려고 해요. 퀸은 손패를 <b>3장</b>이나 고를 수 있는 강한 기물이에요. AI가 먼저 카드를 고르고 있어요...'],
+ pd2:[10,'방어 카드 고르기','방어할 때도 손패 2장을 골라요. <b>K 두 장</b>을 고른 뒤 <b>선택 확정</b>을 눌러 보세요.'],
+ ai_ra2:[10,'AI의 베팅','커뮤니티 카드가 공개됐어요. AI가 칩을 올릴지 고르고 있어요...'],
+ ca2:[11,'콜 또는 폴드','AI가 <b>10칩</b>을 올렸어요. 상대가 강해 보이면 <b>폴드</b>로 피해를 줄일 수 있지만, 내 족보는 <b>K 원페어</b>이고 AI는 허세를 부리는 것 같아요. <b>콜</b>을 눌러 보세요.'],
+ res2:[12,'방어 성공!','방어한 쪽이 이기면 공격한 기물은 <b>원래 자리로</b> 돌아가고, 팟은 방어한 쪽이 가져가요. AI의 퀸이 d8로 돌아갔어요! <b>확인</b>을 눌러 주세요.'],
+ done:[13,'기본 익히기 완료!','Texas Chess의 핵심을 모두 배웠어요. 이제 <b>진짜 쉬움 AI</b>와 연습 대결을 하면서 남은 규칙(기물별 능력, 킹 포획 등)을 힌트와 함께 익혀 봐요.']};
+const TUTE={e4:{mv:[52,36]},exd5:{mv:[36,27]},pa1:{cards:[12,25],btn:'ok'},ra1:{btn:'r5'},res1:{btn:'ok2'},pd2:{cards:[11,37],btn:'ok'},ca2:{btn:'call'},res2:{btn:'ok2'}};
+function tutAI(){const st=tutStage();if(!st||!st.startsWith('ai_')||TUTO.t||G.over)return;const g0=G;TUTO.t=setTimeout(()=>{TUTO&&(TUTO.t=0);if(!TUTO||G!==g0||mode!=='ai'||tutStage()!==st)return;
+ if(st==='ai_d5')doMove0(11,27,'');
+ else if(st==='ai_pd1')pick0([24,36]);
+ else if(st==='ai_ca1')call0(1);
+ else if(st==='ai_qxd5'){/* 2차 쇼다운: 내 손패 ♠K ♦K ♣7 ♦2 / AI ♣J ♣10 ♣5 ♠3 / 커뮤니티 ♥Q ♦8 ♣4 ♠2 */tutCards([11,37,44,26],[48,47,42,1],[23,32,41,0]);doMove0(3,27,'')}
+ else if(st==='ai_pa2')pick0([48,47,42]);
+ else if(st==='ai_ra2')raise0(10)},st==='ai_d5'||st==='ai_qxd5'?900:1100)}
+function tutWarn(m){const n=Date.now();if(n-TUTWARN>1800){TUTWARN=n;toast(m)}}
+function coachNode(){if(!COACH){COACH=document.createElement('div');COACH.className='card coach';COACH.id='coach'}return COACH}
+function coachH(){if(TUTO){const st=tutStage(),x=TUTX[st]||[TUTN,'잠시만요','다음 단계를 준비하고 있어요...'],pct=Math.round(x[0]/TUTN*100);
+  let b='';if(st==='intro')b=`<div class="row cbr"><button class="g" data-a="tgo">시작하기</button><button data-a="tqx">나가기</button></div>`;
+  else if(st==='done')b=`<div class="row cbr"><button class="g" data-a="tpr">${IC.swords}<span>쉬움 AI와 연습 대결</span></button></div><div class="row cbr"><button data-a="tsl">그림으로 규칙 복습</button><button data-a="tqx">메인으로</button></div>`;
+  return`<div class="cch"><span class="ctg">${IC.book}튜토리얼</span><span class="mu">${x[0]} / ${TUTN}</span>${st!=='done'&&st!=='intro'?'<button class="cx2" data-a="tqx">그만하기</button>':''}</div><div class="cpb"><i style="width:${pct}%"></i></div><b class="cht">${x[1]}</b><p>${x[2]}</p>${b}`}
+ if(PRAC&&G){const P=G.pend;let t='',s='';
+  if(G.over){t=G.res===me?'승리를 축하해요! 🎉':G.res==='d'?'무승부예요':'아쉽게 졌어요';s='연습 대결이 끝났어요. 이제 혼자서도 충분히 둘 수 있어요! 다시 해 보거나 메인으로 가서 온라인 게임에도 도전해 보세요.';return`<div class="cch"><span class="ctg">${IC.book}연습 대결 힌트</span></div><b class="cht">${t}</b><p>${s}</p><div class="row cbr"><button class="g" data-a="tpr">한 판 더</button><button data-a="tpx">힌트 끄기</button></div>`}
+  if(P){const pr=P.ph=='pa'?P.a:P.ph=='pd'?P.e:null,pc=(me==P.a?G.bd[P.s]:G.bd[P.d]||'').toLowerCase();
+   if(pr===me){t=`손패 ${need(me)}장을 고르세요`;s='같은 숫자(페어)나 같은 무늬를 모으면 강한 족보가 되기 쉬워요. 다 골랐으면 <b>선택 확정</b>을 누르세요.'+(pc==='n'?' <b>나이트</b>는 고른 카드 1장을 새 카드로 바꿀 수 있어요.':pc==='r'?' <b>룩</b> 덕분에 커뮤니티 카드 1장을 미리 볼 수 있어요.':pc==='q'?' <b>퀸</b>은 손패를 3장 골라요.':'')}
+   else if(P.ph==='pk'&&P.e===me){t='킹의 능력';s='킹이 잡힐 위기예요! 마지막 커뮤니티 카드를 <b>무늬와 숫자</b>로 직접 골라 내 족보를 최대한 좋게 만드세요.'}
+   else if(P.ph==='ra'&&P.a===me){t='칩을 올릴까요?';s='내 족보가 좋으면 칩을 올리고, 애매하면 <b>올리지 않음</b>을 고르세요. 올리면 상대가 폴드할 수도 있어요.'}
+   else if(P.ph==='ca'&&P.e===me){t=`상대가 ${P.rs}칩을 올렸어요`;s='내 족보가 좋으면 <b>콜</b>, 약해 보이면 <b>폴드</b>로 칩을 아끼세요. 폴드하면 기물을 잃어요.'}
+   else{t='AI가 고르는 중';s='AI의 선택을 기다리고 있어요...'}}
+  else if(G.last&&G.last.id&&G.last.id!==dis){t='쇼다운 결과';s='누가 이겼는지 확인하고 <b>확인</b>을 눌러 계속하세요.'}
+  else if(G.t===me){const kk=G.bd.indexOf(me==='w'?'K':'k');if(kk>=0&&atk(G.bd,kk,oth(me))){t='체크!';s='킹이 공격받고 있어요. 킹을 피하거나 막아야 해요.'}else{t='내 차례예요';s='기물을 골라 움직이세요. 상대 기물을 잡으려 하면 쇼다운이 시작돼요. <b>체크메이트</b>, <b>킹 포획</b>, 상대 <b>칩 0개</b> 중 하나면 승리!'}}
+  else{t='AI의 차례';s='AI가 생각하고 있어요...'}
+  return`<div class="cch"><span class="ctg">${IC.book}연습 대결 힌트</span><button class="cx2" data-a="tpx">힌트 끄기</button></div><b class="cht">${t}</b><p>${s}</p>`}
+ return''}
+function coachMount(){const want=(TUTO||PRAC)&&mode==='ai'&&G&&cv==='game';const c=coachNode();if(!want){if(c.parentNode)c.remove();return}const h=coachH();if(c._h!==h){c.innerHTML=h;c._h=h}
+ const sd=$('#sd'),box=sd&&sd.style.display!=='none'&&sd.firstElementChild?sd.firstElementChild:$('#side');if(box&&box.firstChild!==c)box.insertBefore(c,box.firstChild);
+ document.querySelectorAll('.tuhl').forEach(e=>e.classList.remove('tuhl'));if(!TUTO)return;const ST=tutStage();if(ST==='done')tutDoneAch();const E=TUTE[ST];if(!E)return;
+ if(E.mv){const q=i=>document.querySelector('#bd .sq[data-i="'+i+'"]');const a=q(E.mv[0]),b=q(E.mv[1]);if(sel===E.mv[0]){if(b)b.classList.add('tuhl')}else if(a)a.classList.add('tuhl')}
+ if(E.cards)E.cards.forEach(id=>{if(!pk.includes(id))document.querySelectorAll('#sd .c[data-id="'+id+'"]').forEach(e=>e.classList.add('tuhl'))});
+ if(E.btn&&(!E.cards||E.cards.every(id=>pk.includes(id)))){const s=E.btn==='r5'?'#sd [data-a="r"][data-v="5"]':'#sd [data-a="'+E.btn+'"],#side [data-a="'+E.btn+'"]';document.querySelectorAll(s).forEach(e=>e.classList.add('tuhl'))}}
+function tutDoneAch(){if(TUTO&&!TUTO.ach){TUTO.ach=1;LS.set('choss_tut',1);achGrant(['tutorial']);document.querySelectorAll('.qk [data-v="tut"]').forEach(b=>b.classList.remove('new'))}}
+function tutQuit(){TUTO=null;PRAC=false;goHome(true)}
+function tutPractice(){startAI('w','e');PRAC=true;render()}
+{const _q=sqc;sqc=function(i){if(TUTO&&mode==='ai'){const E=TUTE[tutStage()];if(!E||!E.mv){tutWarn(TUTO.started?'지금은 안내에 따라 진행해 주세요.':'먼저 시작하기를 눌러 주세요.');return}if(i===E.mv[0]){sel=null;return _q.call(this,i)}if(sel===E.mv[0]&&i===E.mv[1])return _q.call(this,i);tutWarn('반짝이는 칸을 눌러 주세요.');return}return _q.apply(this,arguments)}}
+{const _c=cc;cc=function(id){if(TUTO&&mode==='ai'){const E=TUTE[tutStage()];if(!E||!E.cards||!E.cards.includes(id)){tutWarn('이번에는 반짝이는 카드를 골라 주세요.');return}}return _c.apply(this,arguments)}}
+{const _a=ai;ai=function(){if(TUTO&&mode==='ai')return tutAI();return _a.apply(this,arguments)}}
+{const _s=startAI;startAI=function(){TUTO=null;PRAC=false;return _s.apply(this,arguments)}}
+{const gate=(k,ok)=>{const f=A[k];A[k]=function(b){if(TUTO&&mode==='ai'&&!ok(b)){tutWarn('반짝이는 버튼을 눌러 주세요.');return}return f.apply(this,arguments)}};
+ gate('r',b=>tutStage()==='ra1'&&+b.dataset.v===5);gate('call',()=>tutStage()==='ca2');gate('fold',()=>false);gate('sw',()=>false);gate('ok',()=>['pa1','pd2'].includes(tutStage()));gate('ok2',()=>['res1','res2'].includes(tutStage()));gate('nw',()=>false)}
 /* ================= 건의사항 ================= */
 var FBCAT='idea';
 function fbM(){const cats=[['bug','버그 신고'],['idea','기능 제안'],['etc','기타']];
@@ -1570,22 +1750,21 @@ function fbM(){const cats=[['bug','버그 신고'],['idea','기능 제안'],['et
  <label class="fbl" for="fbct">답변 받을 연락처 <span class="mu">(선택)</span></label><input id="fbct" maxlength="80" placeholder="이메일 또는 SNS 아이디">
  <div class="er" id="fber"></div><div class="row cfr"><button class="g" data-a="fbs">보내기</button><button data-a="cm">취소</button></div></div>`);$('#mxc').style.maxWidth='480px'}
 async function fbSend(b){const x=($('#fbx').value||'').trim(),ct=($('#fbct').value||'').trim().slice(0,80),er=m=>{$('#fber').textContent=m};if(x.length<5)return er('내용을 5자 이상 적어 주세요.');const last=+LS.get('choss_fbt',0)||0;if(Date.now()-last<60000)return er('잠시 후 다시 보내 주세요. (1분에 한 번 보낼 수 있습니다)');
- b.disabled=true;er('');try{await dbReady();await Promise.race([fbDb.ref('feedback').push({c:FBCAT,x:x.slice(0,2000),ct,u:fbUser?fbUser.uid:'',n:ACC?String(ACC.nick).slice(0,16):'',pg:location.pathname.slice(0,60),ua:String(navigator.userAgent||'').slice(0,180),v:'v15',t:firebase.database.ServerValue.TIMESTAMP}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))]);LS.set('choss_fbt',Date.now());closeM();toast('건의사항을 보냈습니다. 소중한 의견 고맙습니다!')}catch(e){b.disabled=false;er('보내지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}}
+ b.disabled=true;er('');try{await dbReady();await Promise.race([fbDb.ref('feedback').push({c:FBCAT,x:x.slice(0,2000),ct,u:fbUser?fbUser.uid:'',n:ACC?String(ACC.nick).slice(0,16):'',pg:location.pathname.slice(0,60),ua:String(navigator.userAgent||'').slice(0,180),v:'v15',t:firebase.database.ServerValue.TIMESTAMP}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))]);LS.set('choss_fbt',Date.now());closeM();achGrant(['feedback']);toast('건의사항을 보냈습니다. 소중한 의견 고맙습니다!')}catch(e){b.disabled=false;er('보내지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}}
 /* ================= 기존 함수 확장 ================= */
 {const _r=render;render=function(){const ci=CHNODE&&CHNODE.querySelector('#chi'),fo=ci&&document.activeElement===ci,s1=fo?ci.selectionStart:0,s2=fo?ci.selectionEnd:0,cl=CHNODE&&CHNODE.querySelector('#chl'),st=cl?cl.scrollTop:0;
  const r=_r.apply(this,arguments);try{chatMount();if(cl&&CHNODE.isConnected)cl.scrollTop=st;if(fo&&CHNODE.isConnected){ci.focus({preventScroll:true});try{ci.setSelectionRange(s1,s2)}catch(e){}}
   if(mode==='spec'&&G){const f=$('#side>.card:first-child>b');if(f&&!G.over)f.textContent=(G.pend?'쇼다운 진행 중':NM[G.t]+'의 차례입니다')}
   if(G&&me&&(mode==='on'||mode==='ai')){if(G.dro&&G.dro!==me){const k=G.dro+':'+((G.drc&&G.drc[G.dro])|0);if(k!==DROS){DROS=k;if(mode==='on')toast('상대가 무승부를 제안했습니다.')}}if(G.drd&&G.drd.id!==DRDS){DRDS=G.drd.id;if(G.drd.by!==me)toast('상대가 무승부 제안을 거절했습니다.')}}
-  achCheck();presGame(mode==='on'&&G&&!G.over&&!expired);wSync()}catch(e){console.error(e)}return r}}
+  coachMount();achCheck();presGame(mode==='on'&&G&&!G.over&&!expired);wSync()}catch(e){console.error(e)}return r}}
 var DROS='',DRDS='';
-{const _s=sideExtra;sideExtra=function(){if(mode==='spec')return specExtra();return _s.apply(this,arguments)}}
+{const _s=sideExtra;sideExtra=function(){if(mode==='spec')return specExtra();if(TUTO&&mode==='ai')return'';return _s.apply(this,arguments)}}
 {const _n=netInfo;netInfo=function(){const h=_n.apply(this,arguments);if(mode!=='on'||!h)return h;return h.replace(/<\/div>/,`<span class="wct">${WCNT?' · 관전 '+WCNT+'명':''}</span></div>`)}}
 {const _b=bc;bc=function(){const r=_b.apply(this,arguments);try{liveSync()}catch(e){}return r}}
 {const _d=doMove0;doMove0=function(s,d,pr){if(G&&!G.over&&!G.pend&&G.dro&&G.dro!==G.t){G.drd={by:G.t,id:rndHex(4)};G.dro=''}return _d.apply(this,arguments)}}
 {const _p=onPI;onPI=function(m){const r=_p.apply(this,arguments);try{if(conn&&conn.open)conn.send({t:'pref',sp:featOn('spec')?1:0})}catch(e){}return r}}
-{const _s=stopNet;stopNet=function(){if(CHAL_ARM){CHAL_ARM=false}else chalEnd();if(mode==='spec')specStop();liveDel();wStop();PSPEC=false;const r=_s.apply(this,arguments);presGame(0);return r}}
+{const _s=stopNet;stopNet=function(){TUTO=null;PRAC=false;if(CHAL_ARM){CHAL_ARM=false}else chalEnd();if(mode==='spec')specStop();liveDel();wStop();PSPEC=false;const r=_s.apply(this,arguments);presGame(0);return r}}
 {const _v=view;view=function(v){if(mode==='spec'&&v!=='game'){specStop();mode='';G=null;PI=null}if(v!=='watch')lvStop();menuClose();return _v.apply(this,arguments)}}
-{const _ra=renderAcct;renderAcct=function(){const r=_ra.apply(this,arguments);try{const p=ACC,L=$('#acct .ac-left');if(p&&L){const own=p.ach||{},got=ACHS.filter(a=>own[a.id]);const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="cdh"><b>업적과 배지</b><span class="mu">${got.length} / ${ACHS.length}</span></div>${got.length?`<div class="bdgs mini">${got.map(a=>badgeH(a,true)).join('')}</div>`:'<p class="mu" style="margin:6px 0 0">아직 달성한 업적이 없습니다. 게임을 하면서 배지를 모아 보세요.</p>'}<div class="row" style="margin-top:10px"><button data-a="go" data-v="ach">${IC.medal}<span>전체 업적 보기</span></button>${fbUser?`<button data-a="usr" data-u="${esc(p.id)}">${IC.user}<span>공개 프로필 보기</span></button>`:''}</div>`;L.appendChild(c)}}catch(e){console.error(e)}return r}}
 {const _l=onLogin;onLogin=async function(u){const r=await _l.apply(this,arguments);try{if(fbUser===u&&ACC){PUBLAST='';pubSync(ACC);presStart();invListen()}}catch(e){console.error(e)}return r}}
 {const _o=onLogout;onLogout=function(){presStop();invStop();PUBLAST='';return _o.apply(this,arguments)}}
 {const _o=doLogout;doLogout=function(){if(!(mode==='on'&&G&&!G.over)){presStop();invStop();PUBLAST=''}return _o.apply(this,arguments)}}
@@ -1597,7 +1776,8 @@ Object.assign(A,{menu:menuOpen,mnx:menuClose,go:b=>feature(b.dataset.v),ft:featT
  rs2:()=>cfm('기권하시겠습니까?',mode==='on'?'기권하면 패배로 처리되고 레이팅이 변동됩니다.':'이번 게임은 패배로 기록됩니다.','기권하기',()=>{if(mode==='on')resign();else aiResign()},true),
  chq:b=>chatSend(b.dataset.v),chm:()=>{CHMUTE=!CHMUTE;chatDraw();toast(CHMUTE?'상대 채팅을 숨겼습니다.':'상대 채팅을 다시 표시합니다.')},
  spc:b=>specStart(b.dataset.g),spl:specLeave,
- tun:()=>tutM(TUI+1),tup:()=>tutM(TUI-1),tud:()=>{closeM();startAI('w','e')},tur:()=>{closeM();A.rules()},
+ tun:()=>tutM(TUI+1),tup:()=>tutM(TUI-1),tst:()=>{closeM();tutStart()},tgo:()=>{if(TUTO){TUTO.started=true;render();setTimeout(ai,300)}},tqx:tutQuit,tpr:tutPractice,tpx:()=>{PRAC=false;render();toast('힌트를 껐습니다.')},tsl:()=>tutM(0),
+ picm:picM,picu:()=>{closeM();const f=$('#pf');if(f)f.click()},picd2:()=>{closeM();A.picd()},pach:()=>{if(PUBV)achM(PUBV)},tur:()=>{closeM();A.rules()},
  fbc:b=>{FBCAT=b.dataset.v;document.querySelectorAll('.fbc button').forEach(x=>{const on=x.dataset.v===FBCAT;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});const t=$('#fbx');if(t)t.placeholder=FBCAT==='bug'?'어떤 화면에서 무엇을 했을 때 문제가 생겼는지 적어 주시면 빨리 고칠 수 있어요.':'자유롭게 적어 주세요.'},fbs:fbSend});
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='fbx'){const c=$('#fbcn');if(c)c.textContent=e.target.value.length}});
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='frf'){e.preventDefault();frSearch(($('#frq')||{}).value)}});
