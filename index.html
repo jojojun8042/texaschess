@@ -2049,7 +2049,7 @@ const LES=[
 function lesSt(L){const P=G.pend,n=(G.mv||[]).length;
  if(P){if(L.def)return{pa:'ai_pa',pd:'pd',pk:'pk',ra:'ai_ra',ca:'ca'}[P.ph]||'wait';if(P.ph==='pa')return L.k==='n'?(String(P.sw||'').includes(me)?'n_pick':'n_sw'):'pa';return{pd:'ai_pd',ra:'ra',ca:'ai_ca'}[P.ph]||'wait'}
  if(G.last&&G.last.id&&G.last.id!==dis)return'res';return n?'done':(L.def?'ai_mv':'mv')}
-function lesStart(i){i=Math.max(0,Math.min(LES.length-1,i|0));if(mode==='on'&&G&&!G.over&&!expired)return toast('온라인 게임 중에는 연습을 시작할 수 없습니다.');closeM();menuClose();const L=LES[i];startAI('w','e');
+function lesStart(i){i=Math.max(0,Math.min(LES.length-1,i|0));if(mode==='on'&&G&&!G.over&&!expired)return toast('온라인 게임 중에는 연습을 시작할 수 없습니다.');LS.del('choss_tutsave');closeM();menuClose();const L=LES[i];startAI('w','e');
  TUTO={started:true,t:0,L:i};PRAC=false;G.bd=L.bd;G.t=L.t;G.cr='';G.ep=-1;G.lm=[];G.mv=[];G.cap={w:[],b:[]};G.chips={w:30,b:30};G.log=PN[L.k]+' 능력 연습';
  tutCards(L.hw,L.hb,L.cm,L.ex);PI[oth(me)]={name:'연습 AI',rating:0,rd:0,avatar:IM.bn,id:''};sel=null;pk=[];dis=0;kS=kR=-1;render();if(L.def)setTimeout(ai,400)}
 function lesDone(i){try{const d=LS.get('choss_les')||{};if(!d[i]){d[i]=1;LS.set('choss_les',d)}}catch(e){}}
@@ -2061,7 +2061,7 @@ function lesCoach(){const i=TUTO.L,L=LES[i],st=tutStage(),x=L.X[st]||['잠시만
 function tutWarn(m){const n=Date.now();if(n-TUTWARN>1800){TUTWARN=n;toast(m)}}
 function coachNode(){if(!COACH){COACH=document.createElement('div');COACH.className='card coach';COACH.id='coach'}return COACH}
 function coachH(){if(TUTO&&TUTO.L!=null)return lesCoach();if(TUTO){const st=tutStage(),x=TUTX[st]||[TUTN,'잠시만요','다음 단계를 준비하고 있어요...'],pct=Math.round(x[0]/TUTN*100);
-  let b='';if(st==='intro')b=`<div class="row cbr"><button class="g" data-a="tgo">시작하기</button><button data-a="tqx">나가기</button></div>`;
+  let b='';if(st==='intro')b=`<div class="row cbr"><button class="g" data-a="tgo">시작하기</button><button data-a="tqx">나가기</button></div>${LS.get('choss_tut',0)?`<div class="row cbr"><button data-a="tlx" data-v="0">${IC.book}<span>기물 능력 연습 바로 하기</span></button></div>`:''}`;
   else if(st==='done')b=`<div class="row cbr"><button class="g" data-a="tlx" data-v="0">${IC.book}<span>기물 능력 연습하기 (5가지)</span></button></div><div class="row cbr"><button data-a="tpr">${IC.swords}<span>쉬움 AI와 연습 대결</span></button></div><div class="row cbr"><button data-a="tsl">그림으로 규칙 복습</button><button data-a="tqx">메인으로</button></div>`;
   return`<div class="cch"><span class="ctg">${IC.book}튜토리얼</span><span class="mu">${x[0]} / ${TUTN}</span>${st!=='done'&&st!=='intro'?'<button class="cx2" data-a="trs">처음부터</button><button class="cx2 cx3" data-a="tqx">그만하기</button>':''}</div><div class="cpb"><i style="width:${pct}%"></i></div><b class="cht">${x[1]}</b><p>${x[2]}</p>${b}`}
  if(PRAC&&G){const P=G.pend;let t='',s='';
@@ -2088,7 +2088,10 @@ function tutDoneAch(){if(TUTO&&!TUTO.ach){TUTO.ach=1;LS.set('choss_tut',1);achGr
 function tutQuit(){tutSave();TUTO=null;PRAC=false;aiGen++;mode='';G=null;goHome(true);tutBadge()}
 /* ===== 튜토리얼 이어서 하기 (AI 대결 저장과 따로 보관) ===== */
 var TUSV_T=0;
-function tutSave(){clearTimeout(TUSV_T);if(mode!=='ai'||!G||!TUTO)return;const st=tutStage();if(st==='done'&&(TUTO.L==null||TUTO.L===LES.length-1)){LS.del('choss_tutsave');return}
+function tutSave(){clearTimeout(TUSV_T);if(mode!=='ai'||!G||!TUTO)return;const st=tutStage();
+ /* 아무것도 하지 않은 0단계(시작 전·첫 수 전)는 저장하지 않음 */
+ if(!(G.mv||[]).length&&!G.pend&&!(G.last&&G.last.id)){LS.del('choss_tutsave');return}
+ if(st==='done'&&(TUTO.L==null||TUTO.L===LES.length-1)){LS.del('choss_tutsave');return}
  try{LS.set('choss_tutsave',{v:1,G,me,PI,dis,tu:{started:!!TUTO.started,L:TUTO.L==null?null:TUTO.L|0,ach:TUTO.ach?1:0},t:Date.now()})}catch(e){}}
 function tutSaved(){const s=LS.get('choss_tutsave',null);if(!s||!s.G||typeof s.G.bd!=='string'||!/^[A-Za-z.]{64}$/.test(s.G.bd)||s.G.over||!s.tu)return null;if(s.tu.L!=null&&!(s.tu.L>=0&&s.tu.L<LES.length))return null;return s}
 function tutResume(){const s=tutSaved();if(!s){LS.del('choss_tutsave');tutBadge();return tutStart()}if(mode==='on'&&G&&!G.over&&!expired)return toast('온라인 게임 중에는 튜토리얼을 할 수 없습니다.');
