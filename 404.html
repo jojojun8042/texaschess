@@ -883,6 +883,10 @@ header .hm{align-self:flex-end;margin-bottom:7px;line-height:1.2;white-space:now
 .sft nav i{font-style:normal;opacity:.45}
 .sft p{margin:0}
 body.gm .sft{display:none}
+/* 내용이 짧은 페이지에서도 하단 약관 영역이 화면 맨 아래에 붙어 있게 */
+body:not(.fit){display:flex;flex-direction:column;min-height:var(--vh1,100dvh)}
+body:not(.fit)>header,body:not(.fit)>.sft{flex:none}
+body:not(.fit)>main{flex:1 0 auto;max-width:100%}
 /* 컴퓨터(마우스) 화면의 첫 화면에서도 아래로 스크롤해 푸터를 볼 수 있게 함 */
 @media (pointer:fine){body.fit:not(.gm){overflow-y:auto;overflow-x:hidden}}
 /* 약관·정책 문서 */
@@ -1064,6 +1068,7 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .fo-c.fo-qna{background:color-mix(in srgb,#e5a11c 18%,transparent);color:#c98a0c}
 .fo-s{flex:none;display:flex;align-items:center;gap:10px;color:var(--mu);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .fo-s>span{display:inline-flex;align-items:center;gap:3px;min-width:28px}
+.fo-s>span{min-width:40px}.fo-s>span:first-child{min-width:56px}
 .fo-s svg{width:15px;height:15px}
 .fo-more{margin-top:12px}
 .fo-d{display:flex;flex-direction:column;gap:14px}
@@ -1103,7 +1108,7 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .fo-cg{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding:12px;border-radius:12px;background:var(--surface-2)}
 .fo-w input{min-height:44px}
 .fo-w .tbs{margin-bottom:4px}
-@media (max-width:560px){.fo-bar{gap:8px}.fo-s{flex-direction:column;align-items:flex-end;gap:2px}.fo-r{gap:10px;padding:10px 8px}.fo-ac .fo-sp{flex-basis:0}.fo-cf{flex-direction:column}.fo-cf button{width:100%}}
+@media (max-width:560px){.fo-bar{gap:8px}.fo-s{flex-direction:column;align-items:flex-end;gap:0;line-height:1.35}.fo-s>span,.fo-s>span:first-child{min-width:0;justify-content:flex-end}.fo-s svg{width:13px;height:13px}.fo-r{gap:10px;padding:10px 8px}.fo-ac .fo-sp{flex-basis:0}.fo-cf{flex-direction:column}.fo-cf button{width:100%}}
 </style><style id="choss-v16">
 /* ===== v16 변형 체스 ===== */
 .vg0{--g:#c98b55}.vg1{--g:#a9b6c4}.vg2{--g:#e5b52e}.vg3{--g:#4fc9ef}.vg4{--g:#a66bff}
@@ -2716,12 +2721,12 @@ function fbM(){const cats=[['bug','버그 신고'],['idea','기능 제안'],['et
 async function fbSend(b){const x=($('#fbx').value||'').trim(),ct=($('#fbct').value||'').trim().slice(0,80),er=m=>{$('#fber').textContent=m};if(x.length<5)return er('내용을 5자 이상 적어 주세요.');const last=+LS.get('choss_fbt',0)||0;if(Date.now()-last<60000)return er('잠시 후 다시 보내 주세요. (1분에 한 번 보낼 수 있습니다)');
  b.disabled=true;er('');try{await dbReady();await Promise.race([fbDb.ref('feedback').push({c:FBCAT,x:x.slice(0,2000),ct,u:fbUser?fbUser.uid:'',n:ACC?String(ACC.nick).slice(0,16):'',pg:location.pathname.slice(0,60),ua:String(navigator.userAgent||'').slice(0,180),v:SITE_VER,t:firebase.database.ServerValue.TIMESTAMP}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))]);LS.set('choss_fbt',Date.now());closeM();achGrant(['feedback']);toast('건의사항을 보냈습니다. 소중한 의견 고맙습니다!')}catch(e){b.disabled=false;er('보내지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}}
 /* ================= 포럼 (자유 게시판) ================= */
-/* 데이터 구조: forum/posts/{글id}{u,n,t,b,c,ts,e,lk,cc} · forum/likes/{글id}/{uid}=1 · forum/cmts/{글id}/{댓글id}{u,n,x,ts} · forum/mc/{uid}/{댓글id}=글id */
+/* 데이터 구조: forum/posts/{글id}{u,n,t,b,c,ts,e,lk,cc,vw} · forum/likes/{글id}/{uid}=1 · forum/cmts/{글id}/{댓글id}{u,n,x,ts} · forum/mc/{uid}/{댓글id}=글id */
 var FOCAT='all',FOSORT='new',FOLIM=40,FOWCAT='free',FOEDIT='',FOBUSY=false,FOCUR=null,FOL=null;
 var FOC={free:'자유',tip:'전략·팁',qna:'질문'};
 var FOI={heart:SVG('<path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/>'),pen:SVG('<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>'),trash:SVG('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>'),list:SVG('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>')};
 function foOk(k){return typeof k==='string'&&/^[A-Za-z0-9_-]{8,40}$/.test(k)}
-function foClean(id,o){if(!o||typeof o!=='object'||typeof o.u!=='string'||!o.t)return null;return{id:String(id),u:o.u.slice(0,64),n:String(o.n||'플레이어').slice(0,16),t:String(o.t).slice(0,60),b:String(o.b||'').slice(0,2000),c:FOC[o.c]?o.c:'free',ts:nz(o.ts,0,0,Number.MAX_SAFE_INTEGER),e:nz(o.e,0,0,Number.MAX_SAFE_INTEGER),lk:Math.round(nz(o.lk,0,0,1e7)),cc:Math.round(nz(o.cc,0,0,1e7))}}
+function foClean(id,o){if(!o||typeof o!=='object'||typeof o.u!=='string'||!o.t)return null;return{id:String(id),u:o.u.slice(0,64),n:String(o.n||'플레이어').slice(0,16),t:String(o.t).slice(0,60),b:String(o.b||'').slice(0,2000),c:FOC[o.c]?o.c:'free',ts:nz(o.ts,0,0,Number.MAX_SAFE_INTEGER),e:nz(o.e,0,0,Number.MAX_SAFE_INTEGER),lk:Math.round(nz(o.lk,0,0,1e7)),cc:Math.round(nz(o.cc,0,0,1e7)),vw:Math.round(nz(o.vw,0,0,1e9))}}
 function foAgo(t){if(!t)return'';const m=Math.floor(Math.max(0,fbNowS()-t)/60000);if(m<1)return'방금 전';if(m<60)return m+'분 전';const h=Math.floor(m/60);if(h<24)return h+'시간 전';const d=Math.floor(h/24);if(d<7)return d+'일 전';const x=new Date(t);return(x.getFullYear()!==new Date().getFullYear()?x.getFullYear()+'. ':'')+(x.getMonth()+1)+'. '+x.getDate()+'.'}
 function foDate(t){const x=new Date(t),p=n=>String(n).padStart(2,'0');return x.getFullYear()+'. '+(x.getMonth()+1)+'. '+x.getDate()+'. '+p(x.getHours())+':'+p(x.getMinutes())}
 function foMine(p){return!!(fbUser&&p&&p.u===fbUser.uid)}
@@ -2729,26 +2734,30 @@ function foDev(){return!!(fbUser&&DEV_UIDS.includes(fbUser.uid))}
 function foTO(job){return Promise.race([job,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))])}
 function foLoad(T){return PGF?foPostLoad(T,PGF):foListLoad(T)}
 /* ---- 글 목록 ---- */
-async function foListLoad(T){await dbReady();const s=await fbDb.ref('forum/posts').orderByChild('ts').limitToLast(FOLIM).once('value');const L=[];let n=0;s.forEach(c=>{n++;const p=foClean(c.key,c.val());if(p)L.push(p)});if(T!==PGT)return;FOL={L,more:n>=FOLIM};foListDraw(T)}
+async function foListLoad(T){await dbReady();const so=FOSORT,s=await fbDb.ref('forum/posts').orderByChild(so==='hot'?'vw':'ts').limitToLast(FOLIM).once('value');const L=[];let n=0;s.forEach(c=>{n++;const p=foClean(c.key,c.val());if(p)L.push(p)});if(T!==PGT)return;FOL={L,more:n>=FOLIM,s:so};foListDraw(T)}
 function foListDraw(T){if(T!==PGT||!FOL)return;const cats=[['all','전체'],...Object.entries(FOC)],V=FOL.L.filter(p=>FOCAT==='all'||p.c===FOCAT);
- V.sort(FOSORT==='hot'?(a,b)=>b.lk-a.lk||b.cc-a.cc||b.ts-a.ts:(a,b)=>b.ts-a.ts);
+ V.sort(FOSORT==='hot'?(a,b)=>b.vw-a.vw||b.lk-a.lk||b.cc-a.cc||b.ts-a.ts:(a,b)=>b.ts-a.ts);
  const tabs=`<div class="tbs" role="tablist">${cats.map(([k,l])=>`<button class="${FOCAT===k?'on':''}" data-a="foct" data-v="${k}" role="tab" aria-selected="${FOCAT===k}">${l}</button>`).join('')}</div>`;
  const bar=`<div class="fo-bar"><div class="fo-srt" role="radiogroup" aria-label="정렬">${[['new','최신순'],['hot','인기순']].map(([k,l])=>`<button class="${FOSORT===k?'on':''}" data-a="foso" data-v="${k}" role="radio" aria-checked="${FOSORT===k}">${l}</button>`).join('')}</div><div class="fo-bb"><button class="icb" data-a="pgr" aria-label="새로고침" title="새로고침">${IC.refresh}</button><button class="g sm cbtn fo-wb" data-a="fow">${FOI.pen}<span>글쓰기</span></button></div></div>`;
  const body=V.length?`<div class="card rkl fo-l">${V.map(foRow).join('')}</div>`:emptyH(IC.msg,FOCAT==='all'?'아직 올라온 글이 없습니다.':'이 분류에는 아직 글이 없습니다.','첫 번째 글을 남겨 보세요!');
  const more=FOL.more?`<div class="pgr fo-more"><button data-a="fomr">이전 글 더 보기</button></div>`:'';
  $('#pgc').innerHTML=tabs+bar+body+more+`<p class="mu pgn">서로 존중하는 글을 남겨 주세요. 욕설, 비방, 광고, 개인정보가 담긴 글은 삭제될 수 있습니다.</p>`}
-function foRow(p){const mine=foMine(p);return`<button class="fo-r${mine?' me':''}" data-a="foop" data-v="${esc(p.id)}"><span class="fo-m"><b><i class="fo-c fo-${p.c}">${FOC[p.c]}</i><span class="fo-t">${esc(p.t)}</span></b><span class="mu">${esc(p.n)}${mine?' · 내 글':''} · ${foAgo(p.ts)}${p.e?' · 수정됨':''}</span></span><span class="fo-s"><span title="좋아요 ${p.lk}개">${FOI.heart}${p.lk}</span><span title="댓글 ${p.cc}개">${IC.chat}${p.cc}</span></span></button>`}
+function foRow(p){const mine=foMine(p);return`<button class="fo-r${mine?' me':''}" data-a="foop" data-v="${esc(p.id)}"><span class="fo-m"><b><i class="fo-c fo-${p.c}">${FOC[p.c]}</i><span class="fo-t">${esc(p.t)}</span></b><span class="mu">${esc(p.n)}${mine?' · 내 글':''} · ${foAgo(p.ts)}${p.e?' · 수정됨':''}</span></span><span class="fo-s"><span title="조회 ${p.vw}회">${IC.eye}${p.vw}</span><span title="좋아요 ${p.lk}개">${FOI.heart}${p.lk}</span><span title="댓글 ${p.cc}개">${IC.chat}${p.cc}</span></span></button>`}
 /* ---- 글 보기 ---- */
 async function foPostLoad(T,id){await dbReady();if(!foOk(id))return foGone(T);
  const[s,cs,lk]=await Promise.all([fbDb.ref('forum/posts/'+id).once('value'),fbDb.ref('forum/cmts/'+id).orderByChild('ts').limitToLast(300).once('value'),fbUser?fbDb.ref('forum/likes/'+id+'/'+fbUser.uid).once('value').then(x=>!!x.val()).catch(()=>false):false]);
  const p=foClean(id,s.val());if(!p)return foGone(T);
  const C=[];cs.forEach(x=>{const v=x.val()||{};if(typeof v.u==='string'&&v.x)C.push({id:x.key,u:v.u.slice(0,64),n:String(v.n||'플레이어').slice(0,16),x:String(v.x).slice(0,500),ts:nz(v.ts,0,0,Number.MAX_SAFE_INTEGER)})});
  let a=null;try{a=await pubGet(p.u)}catch(e){}
- foPostDraw(T,p,C,lk,a)}
+ foPostDraw(T,p,C,lk,a);if(T===PGT)foView(p)}
+/* 조회수: 같은 브라우저에서는 한 글당 1시간에 한 번만 올라감 */
+function foView(p){const id=p.id,now=Date.now(),H=3600000;let m=LS.get('choss_fov',{});if(!m||typeof m!=='object'||Array.isArray(m))m={};for(const k in m)if(!(now-(+m[k]||0)<H))delete m[k];if(m[id]){LS.set('choss_fov',m);return}
+ m[id]=now;const ks=Object.keys(m);if(ks.length>200)ks.sort((a,b)=>m[a]-m[b]).slice(0,ks.length-200).forEach(k=>delete m[k]);LS.set('choss_fov',m);
+ fbDb.ref('forum/posts/'+id+'/vw').transaction(v=>(typeof v==='number'&&v>=0?v:0)+1).then(r=>{if(!r||!r.committed)return;const n=Math.max(0,Math.round(+r.snapshot.val()||0));p.vw=n;if(FOCUR&&FOCUR.p===p){const e=$('#fovw');if(e)e.textContent=n}if(FOL){const q=FOL.L.find(x=>x.id===id);if(q)q.vw=n}}).catch(()=>{const q=LS.get('choss_fov',{});if(q&&typeof q==='object'){delete q[id];LS.set('choss_fov',q)}})}
 function foGone(T){if(T!==PGT)return;FOCUR=null;$('#pgc').innerHTML=emptyH(IC.msg,'글을 찾을 수 없습니다.','삭제되었거나 주소가 잘못되었습니다.')+'<div class="pgr"><button data-a="fols">목록으로</button></div>'}
 function foPostDraw(T,p,C,liked,au){if(T!==PGT)return;FOCUR={p,C,liked:!!liked};const mine=foMine(p),dev=foDev(),me=fbUser?fbUser.uid:'',nm=au&&au.n?au.n:p.n;
  const acts=(mine?`<button class="sm cbtn" data-a="foed">${FOI.pen}<span>수정</span></button>`:'')+(mine||dev?`<button class="sm cbtn dg" data-a="fodl">${FOI.trash}<span>삭제</span></button>`:'')+(!mine?`<button class="sm cbtn" data-a="forp">${IC.flag}<span>신고</span></button>`:'');
- const head=`<div class="card fo-d"><div class="fo-dh"><i class="fo-c fo-${p.c}">${FOC[p.c]}</i><h3>${esc(p.t)}</h3></div><button class="fo-ab" data-a="usr" data-u="${esc(p.u)}"><img class="av" src="${au&&au.av?au.av:IM.wp}" alt=""><span class="fo-an"><b>${esc(nm)}${mine?' <i class="tag">나</i>':''}</b><span class="mu">${foDate(p.ts)}${p.e?' · 수정됨':''}</span></span></button><div class="fo-bd">${esc(p.b)}</div><div class="fo-ac"><button class="sm cbtn fo-lk${liked?' on':''}" data-a="folk" aria-pressed="${!!liked}">${FOI.heart}<span>좋아요 <b id="folkn">${p.lk}</b></span></button><span class="fo-sp"></span>${acts}</div></div>`;
+ const head=`<div class="card fo-d"><div class="fo-dh"><i class="fo-c fo-${p.c}">${FOC[p.c]}</i><h3>${esc(p.t)}</h3></div><button class="fo-ab" data-a="usr" data-u="${esc(p.u)}"><img class="av" src="${au&&au.av?au.av:IM.wp}" alt=""><span class="fo-an"><b>${esc(nm)}${mine?' <i class="tag">나</i>':''}</b><span class="mu">${foDate(p.ts)}${p.e?' · 수정됨':''} · 조회 <span id="fovw">${p.vw}</span></span></span></button><div class="fo-bd">${esc(p.b)}</div><div class="fo-ac"><button class="sm cbtn fo-lk${liked?' on':''}" data-a="folk" aria-pressed="${!!liked}">${FOI.heart}<span>좋아요 <b id="folkn">${p.lk}</b></span></button><span class="fo-sp"></span>${acts}</div></div>`;
  const form=fbUser&&ACC?`<div class="fo-cf"><textarea id="foci" rows="2" maxlength="500" placeholder="댓글을 입력하세요 (Ctrl+Enter로 등록)"></textarea><button class="g" data-a="focs">등록</button></div><div class="er" id="foce"></div>`:`<div class="fo-cg"><span class="mu">댓글을 남기려면 로그인해 주세요.</span><button class="sm" data-a="lg">로그인</button></div>`;
  const cm=`<div class="card fo-cm"><div class="cdh"><b>댓글 <span class="mu">${C.length}</span></b></div>${C.length?`<div class="fo-cl">${C.map(x=>foCmt(x,p,me,dev)).join('')}</div>`:`<p class="mu fo-ce">아직 댓글이 없습니다. 첫 댓글을 남겨 보세요.</p>`}${form}</div>`;
  $('#pgc').innerHTML=head+cm+`<div class="pgr"><button class="cbtn" data-a="fols">${FOI.list}<span>목록으로</span></button></div>`}
@@ -2797,7 +2806,7 @@ async function foWipe(uid){if(!fbDb||!uid)return;
  try{const m=(await fbDb.ref('forum/mc/'+uid).once('value')).val()||{};await Promise.all(Object.keys(m).map(k=>{const pid=String(m[k]);if(!foOk(pid))return null;return fbDb.ref('forum/cmts/'+pid+'/'+k).remove().then(()=>fbDb.ref('forum/posts/'+pid+'/cc').transaction(v=>Math.max(0,(typeof v==='number'?v:0)-1))).catch(()=>{})}));await fbDb.ref('forum/mc/'+uid).remove()}catch(e){}}
 Object.assign(A,{
  foct:b=>{FOCAT=FOC[b.dataset.v]?b.dataset.v:'all';if(FOL&&!PGF)foListDraw(PGT);else renderPg('forum')},
- foso:b=>{FOSORT=b.dataset.v==='hot'?'hot':'new';if(FOL&&!PGF)foListDraw(PGT);else renderPg('forum')},
+ foso:b=>{FOSORT=b.dataset.v==='hot'?'hot':'new';if(FOL&&!PGF&&FOL.s===FOSORT)foListDraw(PGT);else{FOL=null;renderPg('forum')}},
  fow:()=>foW(false),foed:()=>foW(true),fosv:foSave,
  fowc:b=>{FOWCAT=FOC[b.dataset.v]?b.dataset.v:'free';document.querySelectorAll('.fowc button').forEach(x=>{const on=x.dataset.v===FOWCAT;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})},
  foop:b=>pgOpen('forum',b.dataset.v),fols:foList,folk:foLike,fodl:foDel,forp:foReport,focs:foCmtSend,focd:b=>foCmtDel(b.dataset.v),
