@@ -2399,7 +2399,7 @@ function presGame(g){g=g?1:0;if(g===PRESG)return;PRESG=g;if(PRES)PRES.ref.child(
 /* ---- 공개 프로필 (순위표·친구용 요약) ---- */
 var PUBLAST='';
 /* 개발자(예준) 계정 uid: 내 프로필 링크(…/profile?u=여기 값)를 넣으면 '개발자의 친구' 히든 업적이 작동합니다. */
-const DEV_UIDS=['ERDxw1Ep2OYW6MzYQItd1bNjA7L2'];
+/* 사이트 버전: 건의사항·신고에 함께 저장됩니다. 바꿀 때 여기만 고치면 됩니다. */ var SITE_VER='v1.1.0'; const DEV_UIDS=['ERDxw1Ep2OYW6MzYQItd1bNjA7L2'];
 function pubSync(p){if(!p||!fbUser||!fbDb||p.id!==fbUser.uid)return;const nk=String(p.nick||'플레이어').slice(0,16),own=p.ach||{};
  const d={n:nk,nl:nk.toLowerCase(),r:Math.round(+p.rating||1000),pk:Math.round(+p.peak||1000),w:p.w|0,l:p.l|0,d:p.d|0,av:safeAv(p.avatar||''),m:String(p.memo||'').slice(0,120),
   a:Object.keys(own).sort((x,y)=>own[y]-own[x]).join(','),h:(p.hist||[]).slice(-40).map(v=>Math.round(+v||0)),js:Math.round(+p.ts||0),
@@ -2707,7 +2707,7 @@ function fbM(){const cats=[['bug','버그 신고'],['idea','기능 제안'],['et
  <label class="fbl" for="fbct">답변 받을 연락처 <span class="mu">(선택)</span></label><input id="fbct" maxlength="80" placeholder="이메일 또는 SNS 아이디">
  <div class="er" id="fber"></div><div class="row cfr"><button class="g" data-a="fbs">보내기</button><button data-a="cm">취소</button></div></div>`);$('#mxc').style.maxWidth='480px'}
 async function fbSend(b){const x=($('#fbx').value||'').trim(),ct=($('#fbct').value||'').trim().slice(0,80),er=m=>{$('#fber').textContent=m};if(x.length<5)return er('내용을 5자 이상 적어 주세요.');const last=+LS.get('choss_fbt',0)||0;if(Date.now()-last<60000)return er('잠시 후 다시 보내 주세요. (1분에 한 번 보낼 수 있습니다)');
- b.disabled=true;er('');try{await dbReady();await Promise.race([fbDb.ref('feedback').push({c:FBCAT,x:x.slice(0,2000),ct,u:fbUser?fbUser.uid:'',n:ACC?String(ACC.nick).slice(0,16):'',pg:location.pathname.slice(0,60),ua:String(navigator.userAgent||'').slice(0,180),v:'v15',t:firebase.database.ServerValue.TIMESTAMP}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))]);LS.set('choss_fbt',Date.now());closeM();achGrant(['feedback']);toast('건의사항을 보냈습니다. 소중한 의견 고맙습니다!')}catch(e){b.disabled=false;er('보내지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}}
+ b.disabled=true;er('');try{await dbReady();await Promise.race([fbDb.ref('feedback').push({c:FBCAT,x:x.slice(0,2000),ct,u:fbUser?fbUser.uid:'',n:ACC?String(ACC.nick).slice(0,16):'',pg:location.pathname.slice(0,60),ua:String(navigator.userAgent||'').slice(0,180),v:SITE_VER,t:firebase.database.ServerValue.TIMESTAMP}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),12000))]);LS.set('choss_fbt',Date.now());closeM();achGrant(['feedback']);toast('건의사항을 보냈습니다. 소중한 의견 고맙습니다!')}catch(e){b.disabled=false;er('보내지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.')}}
 /* ================= 포럼 (자유 게시판) ================= */
 /* 데이터 구조: forum/posts/{글id}{u,n,t,b,c,ts,e,lk,cc} · forum/likes/{글id}/{uid}=1 · forum/cmts/{글id}/{댓글id}{u,n,x,ts} · forum/mc/{uid}/{댓글id}=글id */
 var FOCAT='all',FOSORT='new',FOLIM=40,FOWCAT='free',FOEDIT='',FOBUSY=false,FOCUR=null,FOL=null;
@@ -2774,7 +2774,7 @@ async function foLike(b){if(!ACC||!fbUser)return guideM('좋아요를 누르려�
 /* ---- 삭제 / 신고 ---- */
 function foDel(){const c=FOCUR;if(!c||!fbUser||!(foMine(c.p)||foDev()))return;cfm('글을 삭제할까요?','글에 달린 댓글과 좋아요도 모두 함께 삭제되며 되돌릴 수 없습니다.','삭제',async()=>{try{await dbReady();const id=c.p.id;await foTO(fbDb.ref('forum').update({['posts/'+id]:null,['likes/'+id]:null,['cmts/'+id]:null}));FOL=null;toast('글을 삭제했습니다.');if(cv==='forum'&&PGF===id)foList()}catch(e){toast('삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.')}},true)}
 function foReport(){const c=FOCUR;if(!c)return;cfm('이 글을 신고할까요?','욕설, 비방, 광고 등 부적절한 글이라면 개발자가 확인한 뒤 삭제합니다.','신고하기',async()=>{const w=60000-(Date.now()-(+LS.get('choss_forp',0)||0));if(w>0)return toast('신고는 1분에 한 번 할 수 있습니다.');
- try{await dbReady();await foTO(fbDb.ref('feedback').push({c:'etc',x:('[포럼 신고] '+c.p.id+' · '+c.p.t).slice(0,2000),ct:'',u:fbUser?fbUser.uid:'',n:ACC?String(ACC.nick).slice(0,16):'',pg:location.pathname.slice(0,60),ua:String(navigator.userAgent||'').slice(0,180),v:'v15',t:firebase.database.ServerValue.TIMESTAMP}));LS.set('choss_forp',Date.now());toast('신고를 접수했습니다. 확인한 뒤 조치할게요.')}catch(e){toast('신고하지 못했습니다. 잠시 후 다시 시도해 주세요.')}},true)}
+ try{await dbReady();await foTO(fbDb.ref('feedback').push({c:'etc',x:('[포럼 신고] '+c.p.id+' · '+c.p.t).slice(0,2000),ct:'',u:fbUser?fbUser.uid:'',n:ACC?String(ACC.nick).slice(0,16):'',pg:location.pathname.slice(0,60),ua:String(navigator.userAgent||'').slice(0,180),v:SITE_VER,t:firebase.database.ServerValue.TIMESTAMP}));LS.set('choss_forp',Date.now());toast('신고를 접수했습니다. 확인한 뒤 조치할게요.')}catch(e){toast('신고하지 못했습니다. 잠시 후 다시 시도해 주세요.')}},true)}
 /* ---- 댓글 ---- */
 async function foCmtSend(b){if(!ACC||!fbUser)return guideM('댓글을 남기려면 로그인해 주세요.');const c=FOCUR,i=$('#foci');if(!c||!i||b.disabled)return;const x=i.value.replace(/\r/g,'').trim(),er=m=>{const e=$('#foce');if(e)e.textContent=m};
  if(!x)return er('댓글 내용을 입력해 주세요.');if(x.length>500)return er('댓글은 500자까지 입력할 수 있습니다.');const w=10000-(Date.now()-(+LS.get('choss_foc',0)||0));if(w>0)return er('댓글은 10초에 한 번 남길 수 있습니다. ('+Math.ceil(w/1000)+'초 뒤에 다시 시도해 주세요)');
