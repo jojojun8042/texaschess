@@ -2107,11 +2107,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.
 const ROOT=(()=>{let p=location.pathname.replace(/(game|account|ranking|friends|watch|profile|forum|terms|privacy|licenses|variants|variant|multiplay)\/?$/,'');if(!p.endsWith('/'))p=p.replace(/[^\/]*$/,'');return p})();
 const RT={home:'',game:'game',acct:'account',rank:'ranking',friends:'friends',watch:'watch',user:'profile',forum:'forum',terms:'terms',privacy:'privacy',licenses:'licenses'},RTT={home:'Texas Chess',game:'Texas Chess · 게임',acct:'Texas Chess · 내 계정',rank:'Texas Chess · 순위표',friends:'Texas Chess · 친구',watch:'Texas Chess · 관전',user:'Texas Chess · 프로필',forum:'Texas Chess · 포럼',terms:'Texas Chess · 이용약관',privacy:'Texas Chess · 개인정보처리방침',licenses:'Texas Chess · 라이선스'};let NAVPOP=false;const INIT_PATH=location.pathname,INIT_Q=location.search;
 function navSync(v,pv){document.title=RTT[v]||'Texas Chess';if(NAVPOP)return;try{const st=history.state||{};
-if(v==='home'){if(st.v&&st.v!=='home'&&st.d>0)history.go(-st.d);else history.replaceState({v:'home',d:0},'',ROOT)}
+if(v==='home'){if(st.v&&st.v!=='home'&&st.d>0)history.go(-st.d);else history.replaceState({v:'home',d:0,g:(history.state||{}).g},'',ROOT)}
 else if(pv==='home'||!st.v||st.v==='home')history.pushState({v,d:1},'',ROOT+RT[v]+pgQ(v));else if(isPg(v))history.pushState({v,d:(st.d||1)+1},'',ROOT+RT[v]+pgQ(v));else history.replaceState({v,d:st.d||1},'',ROOT+RT[v])}catch(e){}}
 function popNav(e){const st=e.state||{v:'home',d:0},v=st.v||'home';NAVPOP=true;try{
 if(v==='home'&&cv!=='home'&&G&&mode==='on'&&!G.over&&!expired){if(!confirm('게임에서 나가면 기권 처리됩니다. 나가시겠습니까?')){try{history.pushState({v:cv,d:1},'',ROOT+RT[cv])}catch(x){}return}goHome(true);return}
-if(v==='game'){if(G){view('game');render()}else{view('home');try{history.replaceState({v:'home',d:0},'',ROOT)}catch(x){}}}
+if(v==='game'){if(G){view('game');render()}else{view('home');try{history.replaceState({v:'home',d:0,g:(history.state||{}).g},'',ROOT)}catch(x){}}}
 else if(v==='acct'){if(ACC)view('acct');else view('home')}
 else if(isPg(v)){if(mode==='on'&&G&&!G.over&&!expired){try{history.pushState({v:cv,d:1},'',ROOT+RT[cv])}catch(x){}return}if(v==='user'){const u=new URLSearchParams(location.search).get('u');if(u)PGU=u}if(v==='forum'){const q=new URLSearchParams(location.search).get('p')||'';PGF=foOk(q)?q:''}if(v==='var'){const q=new URLSearchParams(location.search).get('v');if(q&&typeof VXI!=='undefined'&&VXI[q])VXSEL=q}view(v)}
 else{if(cv!=='home'&&G){goHome(true)}else view('home')}}finally{NAVPOP=false}}
@@ -4444,6 +4444,29 @@ Object.assign(A,{
 try{const mm=INIT_PATH.match(/(variants|variant|multiplay)\/?$/);if(mm){if(mm[1]==='variant'){const q=new URLSearchParams(INIT_Q).get('v');if(q&&VXI[q])VXSEL=q;pgOpen('var')}else pgOpen('vars')}}catch(e){}
 
 </script><script>
+/* ===== 폰의 뒤로 가기: 창부터 닫고, 홈에서는 한 번 더 눌러야 앱에서 나간다 =====
+   방법: 홈 화면 기록 위에 '막이'(g:1)를 하나 더 쌓아 두고, 그 막이가 빠지면(popstate) 처리한다. */
+var BK_ARM=0;
+const BK_ON=(()=>{try{return matchMedia('(pointer: coarse)').matches}catch(e){return false}})();
+function bkGuard(){if(!BK_ON||Date.now()<BK_ARM||cv!=='home')return;const st=history.state||{};if(st.g||(st.v&&st.v!=='home'))return;try{history.pushState({v:'home',d:0,g:1},'',location.href)}catch(e){}}
+function bkMx(){const m=$('#mx');return m&&m.style.display==='flex'&&m.querySelector('[data-a="cm"],.xb')}
+function bkMenu(){const m=$('#menu');return m&&m.classList.contains('on')}
+function bkMd(){const m=$('#md');return m&&m.style.display==='flex'}
+function bkPop(e){
+ if(!BK_ON)return popNav(e);
+ const st=e.state||{};
+ // 열린 창이 있으면 화면은 그대로 두고 창만 닫는다
+ const close=bkMenu()?menuClose:bkMx()?closeM:bkMd()?()=>A.x():null;
+ if(close){close();try{if(cv==='home')history.pushState({v:'home',d:0,g:1},'',location.href);else history.pushState({v:cv,d:(st.d||0)+1},'',ROOT+RT[cv]+(typeof pgQ==='function'?pgQ(cv):''))}catch(x){}return}
+ if(cv==='home'&&(!st.v||st.v==='home')&&!st.g){
+  if(Date.now()<BK_ARM){BK_ARM=0;history.back();return}
+  BK_ARM=Date.now()+2000;toast('한 번 더 누르면 앱에서 나가요.');
+  setTimeout(()=>{if(Date.now()>=BK_ARM)bkGuard()},2050);return}
+ popNav(e)}
+removeEventListener('popstate',popNav);addEventListener('popstate',bkPop);
+if(BK_ON){addEventListener('pointerdown',bkGuard,true);addEventListener('keydown',bkGuard,true);setTimeout(bkGuard,300)}
+</script>
+<script>
 /* ===== 앱으로 설치 (PWA) ===== */
 var PWA_EV=null;
 const PWA_ON=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
