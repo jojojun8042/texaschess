@@ -4464,7 +4464,7 @@ function bkPop(e){
   setTimeout(()=>{if(Date.now()>=BK_ARM)bkGuard()},2050);return}
  popNav(e)}
 removeEventListener('popstate',popNav);addEventListener('popstate',bkPop);
-if(BK_ON){addEventListener('pointerdown',bkGuard,true);addEventListener('keydown',bkGuard,true);setTimeout(bkGuard,300)}
+if(BK_ON){['pointerdown','pointerup','touchend','click','keydown'].forEach(t=>addEventListener(t,bkGuard,true));setTimeout(bkGuard,300)}
 </script>
 <script>
 /* ===== 앱으로 설치 (PWA) ===== */
